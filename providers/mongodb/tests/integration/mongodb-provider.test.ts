@@ -412,6 +412,11 @@ describe("MongoDBProvider", () => {
       [`mongodb://app:${TEST_PASSWORD}@remote:27017/?authSource=admin`, "test"],
       ["mongodb://remote:27017", "test"],
       [`mongodb+srv://app:${TEST_PASSWORD}@cluster.example.net/shop?retryWrites=true`, "shop"],
+      ["mongodb://remote:27017/100%25", "100%"],
+      ["mongodb://remote:27017/a%3Fb", "a?b"],
+      ["mongodb://remote:27017/shop#b", "shop"],
+      ["mongodb://remote:27017/shop#50%", "shop"],
+      ["mongodb://remote:27017?appName=a/b", "test"],
     ] as const) {
       test(`the session database of ${uri} is ${expected}`, async () => {
         provider = new MongoDBProvider({ ...baseConfig, database: undefined, connectionString: uri });
@@ -1455,6 +1460,14 @@ describe("MongoDBProvider", () => {
         'bound to the database "fromstring"',
       );
       await provider.disconnect();
+    });
+
+    test("a session that is not connected says so before it looks at the container", async () => {
+      const unconnected = new MongoDBProvider(baseConfig);
+
+      await expect(unconnected.runMaintenance("vacuum", "users", "elsewhere")).rejects.toThrow(
+        "Provider is not connected. Call connect() first.",
+      );
     });
 
     test("reindex answers that the command is gone rather than running anything", async () => {

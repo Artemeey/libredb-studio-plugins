@@ -74,6 +74,7 @@ import {
   certificateFileParameter,
   certificateFileParameterRefused,
   nameCheckRelaxedRefusal,
+  OPTIONS_IN_DATABASE_NAME,
 } from "./connection-string-parameters";
 import { mapMongoError } from "./map-error";
 import { CACHE_HIT_RATIO_UNAVAILABLE, formatCacheHitRatio, measuredNumber } from "./monitoring-values";
@@ -1064,6 +1065,11 @@ export class MongoDBSession {
     const relaxed =
       this.config.connectionString && nameCheckRelaxedRefusal(this.config.connectionString, this.config.ssl?.mode);
     if (relaxed) throw new DatabaseConfigError(relaxed);
+    // Where the address is built from the fields, options typed after the database name are refused: they go into the
+    // connection string. Beside a connection string the name is written into no address.
+    if (!this.config.connectionString && this.config.database?.includes("?")) {
+      throw new DatabaseConfigError(OPTIONS_IN_DATABASE_NAME);
+    }
 
     // The refusal the driver's monitoring saw, kept from the heartbeat events the
     // client relays. When the request's deadline closes the client underneath a
@@ -1258,8 +1264,9 @@ export class MongoDBSession {
     const port = this.config.port || 27017;
     // Empty when none is configured. The path database is also the driver's default auth
     // database, so a stand-in such as `test` would authenticate against it instead of
-    // `admin`, the driver's own default for an empty path (#843).
-    const database = this.config.database || "";
+    // `admin`, the driver's own default for an empty path (#843). The driver decodes the path, so
+    // a `%` or a `#` in the name reaches it as part of the name.
+    const database = encodeURIComponent(this.config.database || "");
 
     // The database the credentials live in, which is not always the one being opened:
     // without it the driver authenticates against the database in the path, so users
@@ -1278,10 +1285,11 @@ export class MongoDBSession {
     // The URI's path, after the authority. The authority cannot hold a `/` (a password
     // carrying one is percent-encoded), so the first `/` after `://` starts the path. A
     // pattern over the whole string took the host of `mongodb://host:27017` as the name.
+    // It ends and is decoded as in the driver; the driver has parsed the string before any caller asks.
     if (this.config.connectionString) {
-      const match = this.config.connectionString.match(/^[^:]+:\/\/[^/]*\/([^?]+)/);
+      const match = this.config.connectionString.match(/^[^:]+:\/\/[^/?#]*\/([^?#]+)/);
       if (match) {
-        return match[1];
+        return decodeURIComponent(match[1]);
       }
     }
 
@@ -1837,8 +1845,8 @@ export class MongoDBSession {
     target?: string,
     container?: string,
   ): Promise<MaintenanceResult> {
-    this.assertContainerIsBound(container);
     this.ensureConnected();
+    this.assertContainerIsBound(container);
 
     const { result, executionTime } = await this.measureExecution(async () => {
       try {
