@@ -24,6 +24,7 @@ The open sends `SELECT 1`, then lists the catalogs and cautions (`pinned-catalog
 - A large result is read from the coordinator as Studio asks for its rows, a part of a response at a time, while the cluster waits with the rest.
   The answer comes with the first 256 KiB of rows, and a result that ends before them is answered whole.
   A row that is large by itself is announced to Studio once 1 MiB of it came, and the rest of it is read when Studio asks for it, so Studio makes room for it first.
+  Where the arrays, maps and rows in such a row have more than 250,000 items together, they are shown as the text Trino wrote, and the result says in which columns: parsed, they would take many times the size of that text.
   Once the page is full the statement is ended on the cluster, so the row count of the whole result is then not known.
   A session that closes ends such statements too.
   A session has up to 16 results that are read or wait to be read; a statement after them is submitted once one of them has ended, and never where the session closes first.

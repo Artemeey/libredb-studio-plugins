@@ -61,6 +61,7 @@ import {
   readerSource,
   rowsSource,
   type SourceEnd,
+  staysTextWarning,
   type Warning,
 } from "@libredb/provider-sdk/calls";
 import {
@@ -450,7 +451,10 @@ function unreadSource(
           await answer.stop();
           forget();
         }
-        const late = answer.warnings.slice(warned).map(({ message }) => ({ message }));
+        const late = [
+          ...answer.warnings.slice(warned).map(({ message }) => ({ message })),
+          ...(answer.textColumns.length === 0 ? [] : [staysTextWarning(answer.textColumns)]),
+        ];
         return {
           ...(answer.ended ? { rowCount: answer.rowCount } : {}),
           ...(late.length === 0 ? {} : { warnings: late }),

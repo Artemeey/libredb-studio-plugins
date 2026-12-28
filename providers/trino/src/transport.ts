@@ -294,6 +294,11 @@ export interface TrinoAnswer extends Omit<TrinoQueryResult, "rows"> {
    */
   readonly nextRowBytes: number | undefined;
   /**
+   * The columns whose lists and maps a row that was read shows as the text the coordinator wrote, since it has too many
+   * items to be read (`staysText` of the provider SDK), in the order of the columns.
+   */
+  readonly textColumns: readonly string[];
+  /**
    * The rows that came next, each positional under `fieldNames`: often none, so it is asked again until the answer has
    * `ended`. The first call sends the statement. One call at a time.
    *

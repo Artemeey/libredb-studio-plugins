@@ -1022,6 +1022,8 @@ export class StatementAnswer implements TrinoAnswer {
   endedTransaction = false;
 
   private readonly remarks = new Map<string, TrinoWarning>();
+  /** The places of `textColumns` in a row. */
+  private readonly textPlaces = new Set<number>();
   private readonly calls: AnswerCalls;
   private readonly options: TrinoQueryOptions & { readonly isWhole: boolean };
   private page: OpenPage | undefined;
@@ -1048,6 +1050,10 @@ export class StatementAnswer implements TrinoAnswer {
 
   get warnings(): TrinoWarning[] {
     return [...this.remarks.values()];
+  }
+
+  get textColumns(): string[] {
+    return (this.fieldNames ?? []).filter((_, place) => this.textPlaces.has(place));
   }
 
   async read(): Promise<readonly (readonly unknown[])[]> {
@@ -1178,6 +1184,7 @@ export class StatementAnswer implements TrinoAnswer {
     if (budget !== undefined && page.bytes > bodyBound(budget)) throw bodyPastBudget(budget);
 
     const rows = this.parsed(page, () => reader.take(part));
+    for (const place of reader.textPlaces) this.textPlaces.add(place);
     if (!page.isDescribed) {
       const head = reader.head();
       if (head !== null) {
