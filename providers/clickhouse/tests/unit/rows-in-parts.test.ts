@@ -7,7 +7,13 @@
  * of its fence. Such a body never ends there, so its last read here fails as a cut connection does.
  */
 import { describe, expect, test } from "bun:test";
-import { BATCH_MAX_BYTES, PAGE_MAX_BYTES, ROW_QUEUE_BYTES, ROW_QUEUE_ROWS } from "@libredb/provider-sdk/calls";
+import {
+  BATCH_MAX_BYTES,
+  PAGE_MAX_BYTES,
+  ROW_MAX_PARTS,
+  ROW_QUEUE_BYTES,
+  ROW_QUEUE_ROWS,
+} from "@libredb/provider-sdk/calls";
 import {
   COLUMNS_TOO_LARGE,
   type ClickHouseResponse,
@@ -296,6 +302,31 @@ describe("a large row", () => {
       [[(3 * MIB) / 4], undefined],
       [[], undefined],
     ]);
+  });
+
+  test("with very many items shows its lists and maps as text, whose columns are named", async () => {
+    const list = `[${Array.from({ length: ROW_MAX_PARTS + 1 }, () => '"nan"').join(",")}]`;
+    const columns = ["Array(Float64)", "String", "Map(String, Float64)"].map((type, at) => ({ name: `c${at}`, type }));
+    const { answer } = counted(
+      `{"meta":${JSON.stringify(columns)},"data":[[["nan"],"x",{"k":"inf"}],[`,
+      ...Array.from({ length: Math.ceil(list.length / 65_536) }, (_, at) => list.slice(at * 65_536, (at + 1) * 65_536)),
+      ',"y",{"k":"inf"}],[["-inf"],"z",{}]]}',
+    );
+    const { rows, coming } = await readInParts(answer, true);
+    const read = [...rows];
+    for (let done = false; !done;) {
+      // oxlint-disable-next-line no-await-in-loop -- one batch after the other, as a host pulls.
+      const batch = await coming!.read();
+      read.push(...batch.rows);
+      done = batch.done;
+    }
+
+    expect([read[0], read[2]]).toEqual([
+      [["NaN"], "x", { k: "Infinity" }],
+      [["-Infinity"], "z", {}],
+    ]);
+    expect([read[1]![0] === list, ...read[1]!.slice(1)]).toEqual([true, "y", '{"k":"inf"}']);
+    expect(coming!.textColumns).toEqual(["c0", "c2"]);
   });
 
   test("that begins in the part another ends in is announced with that one", async () => {

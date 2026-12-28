@@ -63,6 +63,8 @@ One that ends within 256 KiB and 10,000 rows is answered whole; of a larger one 
   The page waits for that `KILL` for two seconds at most.
 - One row may take 32 MiB, as ClickHouse sends it, which is a page of Studio; a larger one is refused with what to select instead.
   One of more than about 1 MiB is announced to Studio before the rest of it is read, so Studio makes room for it.
+- A row of 1 MiB and more whose arrays, maps, tuples and documents have more than 250,000 items together shows these as the text ClickHouse wrote, and the result says in which columns.
+  Parsed, they would take many times the size of that text.
 - Any other statement is read to its end, with the rows past the page dropped, and its count is stated.
 - A cancel while rows wait ends the statement, and the next page says that the query was cancelled.
 - A waiting result holds one of the session's eight sockets, and a ninth request stands in line until one of them ends.

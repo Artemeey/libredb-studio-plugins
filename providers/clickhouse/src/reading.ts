@@ -14,7 +14,13 @@
  * server's `http_send_timeout`, 30 s by default, ends the answer: no setting sent with a request changed that, and
  * `results.ts` tells the wait with the failure.
  */
-import { type ResultSource, type RowBatch, readerSource, type SourceEnd } from "@libredb/provider-sdk/calls";
+import {
+  type ResultSource,
+  type RowBatch,
+  readerSource,
+  type SourceEnd,
+  staysTextWarning,
+} from "@libredb/provider-sdk/calls";
 import { readSqlSpan, readSqlWord, type SqlGrammar } from "@libredb/provider-sdk/sql";
 import { CLICKHOUSE_SQL_GRAMMAR } from "./agent-read";
 import { ClickHouseError, mapClickHouseError, toThrown } from "./errors";
@@ -90,6 +96,7 @@ export interface RowsRun {
 
 /** The rows of a statement that still runs. */
 export class RunRows {
+  /** The read that has not answered yet, if any. */
   private reading: Promise<unknown> = Promise.resolve();
   private done = false;
   private failure: { readonly error: unknown } | undefined;
@@ -130,7 +137,9 @@ export class RunRows {
     this.closed = true;
     this.first = [];
     try {
-      return await this.end();
+      const end = await this.end();
+      const { textColumns } = this.coming;
+      return textColumns.length === 0 ? end : { ...end, warnings: [staysTextWarning(textColumns)] };
     } finally {
       this.run.ended();
     }
@@ -167,6 +176,9 @@ export class RunRows {
     } catch (error) {
       this.failure = { error };
       this.told = true;
+    } finally {
+      // Kept, it would keep the rows it answered.
+      this.reading = Promise.resolve();
     }
     return batch;
   }
