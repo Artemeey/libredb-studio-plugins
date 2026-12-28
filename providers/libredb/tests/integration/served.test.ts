@@ -147,15 +147,18 @@ describe("the console", () => {
     ["# only a comment", "No command to run (only comments or blank lines)"],
     ["get", "Usage: get <key>"],
     ["put k", "Usage: put <key> <value>"],
+    ["delete", "Usage: delete <key>"],
+    ["prefix", "Usage: prefix <p>"],
+    ["range a", "Usage: range <start> <end>"],
     ["get 'open", "Unmatched quote in command"],
     ["scan users", 'Unknown command "scan". Supported: get, put, delete, prefix, range'],
-  ])("the console refuses %p as a query error in the legacy words", async (statement, message) => {
+  ])("the console refuses %p as not sent, in the legacy words", async (statement, message) => {
     const { provider, handle } = await session(path.join(scratchDirectory(), "store.libredb"));
     expect(
       refusalOf(
         await rejection(provider.console.execute(handle, { statement, page: { unlimited: true } }, callContext())),
       ),
-    ).toEqual({ kind: "query", message });
+    ).toEqual({ kind: "refused-before-send", outcome: "not-sent", message });
   });
 
   test("the reserved catalog namespace never reaches a row", async () => {
