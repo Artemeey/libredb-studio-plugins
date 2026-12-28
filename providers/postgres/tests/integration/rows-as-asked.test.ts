@@ -22,7 +22,9 @@ import {
   PAGE_MAX_BYTES,
   pumpPage,
   type ResultSource,
+  ROW_QUEUE_BYTES,
   ROW_QUEUE_ROWS,
+  staysTextWarning,
 } from "@libredb/provider-sdk/calls";
 import { PROVIDER_ERROR_POSITION_KEY } from "@libredb/provider-sdk/errors";
 import { serve } from "@libredb/provider-sdk/testing";
@@ -50,6 +52,7 @@ const INT4 = 23;
 const TEXT = 25;
 const BOOL = 16;
 const TIMESTAMPTZ = 1184;
+const TEXT_ARRAY = 1009;
 const JSONB = 3802;
 
 const cleanups: (() => Promise<unknown>)[] = [];
@@ -130,6 +133,9 @@ async function restOf(source: ResultSource, limit: BatchLimit): Promise<(readonl
   }
   return rows;
 }
+
+/** What a host asks one pull for. */
+const PULL: BatchLimit = { maxRows: 100_000, maxBytes: BATCH_MAX_BYTES, measure: encodedRowBytes };
 
 /** What `call` rejected with. */
 async function thrownBy(call: () => Promise<unknown>): Promise<Error> {
@@ -811,6 +817,137 @@ describe("the values of a large result", () => {
     expect(rows[0]?.slice(0, 2)).toEqual(["2026-01-02T03:04:05.670000Z", plain]);
     expect(rows.at(-1)?.slice(0, 2)).toEqual(["2026-01-02T03:04:05.678901Z", plain]);
   });
+});
+
+describe("the documents and lists of a large result", () => {
+  const DOCS = "SELECT id, doc FROM docs";
+
+  test("they are read as their rows are asked for, a part at a time", async () => {
+    const count = 4_000;
+    const { execute } = await opened((sql) =>
+      sql === DOCS
+        ? [
+            columns(["id", INT4], ["doc", JSONB]),
+            ...Array.from({ length: count }, (_, id) => row(String(id), `{"letters": "${LETTERS}"}`)),
+            done(`SELECT ${count}`),
+          ]
+        : undefined,
+    );
+    const parse = spyOn(JSON, "parse");
+    cleanups.push(async () => parse.mockRestore());
+    const parsed = () => parse.mock.calls.filter(([text]) => text.startsWith('{"letters"')).length;
+
+    const source = (await execute(DOCS)).results[0] as ResultSource;
+    expect(parsed()).toBe(0);
+
+    const { rows } = await source.next(PULL);
+    expect(rows[1]).toEqual([1, { letters: LETTERS }]);
+    expect(parsed()).toBe(rows.length);
+    expect(rows.length * LETTERS.length).toBeLessThanOrEqual(ROW_QUEUE_BYTES);
+
+    expect(await source.close()).toEqual({ rowCount: count });
+    expect(parsed()).toBe(rows.length);
+  });
+
+  test("a first result that takes as much as the queue holds is read as it is asked for, though its end came with it", async () => {
+    const { execute } = await opened((sql) =>
+      sql === BIG ? [Buffer.concat([BIG_COLUMNS, row("1", "x".repeat(ROW_QUEUE_BYTES)), done("SELECT 1")])] : undefined,
+    );
+
+    const source = (await execute(BIG)).results[0] as ResultSource;
+
+    expect("rowCount" in source).toBe(false);
+    expect((await source.next(PULL)).rows).toEqual([[1, "x".repeat(ROW_QUEUE_BYTES)]]);
+    expect(await source.close()).toEqual({ rowCount: 1 });
+  });
+
+  test("those of a row with very many parts stay the server's text, and the result says so", async () => {
+    const statement = "SELECT id, doc, tags, body FROM docs";
+    const manyObjects = `[${Array(500_000).fill('{"34":1}').join(",")}]`;
+    const manyItems = `{${Array(300_000).fill("item").join(",")}}`;
+    const { execute } = await opened((sql) =>
+      sql === statement
+        ? [
+            columns(["id", INT4], ["doc", JSONB], ["tags", TEXT_ARRAY], ["body", TEXT]),
+            row("1", '{"n": 9007199254740993}', "{a,b}", "[1]"),
+            row("2", manyObjects, "{a,b}", "[2]"),
+            row("3", '{"n": 9007199254740993}', manyItems, "[3]"),
+            row("4", null, manyItems, null),
+            row("5", '{"n": 9007199254740995}', null, "[5]"),
+            done("SELECT 5"),
+          ]
+        : undefined,
+    );
+
+    const answer = await execute(statement);
+    const { rows, sourceEnd } = await pageOf(answer);
+
+    expect(rows).toEqual([
+      [1, { n: "9007199254740993" }, ["a", "b"], "[1]"],
+      [2, manyObjects, "{a,b}", "[2]"],
+      [3, '{"n": 9007199254740993}', manyItems, "[3]"],
+      [4, null, manyItems, null],
+      [5, { n: "9007199254740995" }, null, "[5]"],
+    ]);
+    expect(sourceEnd).toEqual({ rowCount: 5, warnings: [staysTextWarning(["doc", "tags"])] });
+    // A cell that is the server's text already needs none beside it.
+    expect([...(answer.results[0]?.jsonTexts ?? [])]).toEqual([
+      { row: 0, column: 1, text: '{"n": 9007199254740993}' },
+      { row: 4, column: 1, text: '{"n": 9007199254740995}' },
+    ]);
+  });
+
+  test("a large one of few parts is read, and a text of very many is none of them", async () => {
+    const statement = "SELECT doc, body FROM docs";
+    const letters = "x".repeat(2 * BATCH_MAX_BYTES);
+    const commas = ",".repeat(2 * BATCH_MAX_BYTES);
+    const { execute } = await opened((sql) =>
+      sql === statement
+        ? [columns(["doc", JSONB], ["body", TEXT]), row(`{"s": "${letters}"}`, commas), done("SELECT 1")]
+        : undefined,
+    );
+
+    const { rows, sourceEnd } = await pageOf(await execute(statement));
+
+    expect(rows).toEqual([[{ s: letters }, commas]]);
+    expect(sourceEnd).toEqual({ rowCount: 1 });
+  });
+
+  test.each([
+    { size: "small", rows: 1 },
+    { size: "large", rows: 2_000 },
+  ])("one that is no JSON fails its $size result, and the session goes on", async ({ rows: count }) => {
+    const { server, execute } = await opened((sql) =>
+      sql === DOCS
+        ? [
+            columns(["id", INT4], ["doc", JSONB], ["body", TEXT]),
+            ...Array.from({ length: count }, (_, id) => row(String(id), '{"n":', LETTERS)),
+            done(`SELECT ${count}`),
+          ]
+        : undefined,
+    );
+    await execute("SELECT 1");
+    const before = server.sessions();
+
+    expect((await thrownBy(async () => pageOf(await execute(DOCS)))).message).toContain("JSON");
+
+    expect((await pageOf(await execute("SELECT 1"))).rows).toEqual([]);
+    expect(server.sessions()).toBe(before);
+  });
+});
+
+test("the reads that rules add to a command are each read by their own columns", async () => {
+  const statement = "UPDATE t SET n = 1 RETURNING n";
+  const { execute } = await opened((sql) =>
+    sql === statement
+      ? [columns(["n", INT4]), row("7"), columns(["doc", JSONB]), row('{"a": 1}'), done("UPDATE 1")]
+      : undefined,
+  );
+
+  const answer = await execute(statement);
+
+  expect(answer.results.map(({ columns: of }) => of.map(({ name }) => name))).toEqual([["doc"]]);
+  expect((await pageOf(answer)).rows).toEqual([[7], [{ a: 1 }]]);
 });
 
 describe("a large result inside a transaction", () => {

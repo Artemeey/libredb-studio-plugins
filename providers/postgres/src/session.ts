@@ -81,6 +81,7 @@ import {
   type SlowQuery,
   type SlowQueryStats,
   type SourceEnd,
+  staysTextWarning,
   type StorageStats,
   type TableStats,
   type Warning,
@@ -168,7 +169,7 @@ import {
   rowBudgetSentence,
 } from "./read-only-budget";
 import { wholeMessages } from "./messages";
-import { CallerQuery, type DriverAnswer, type DriverResult } from "./reading";
+import { CallerQuery, type CellReader, type DriverAnswer, type DriverResult, type NestedColumns } from "./reading";
 import { type PgCancelTarget, sendPgCancelRequest } from "./wire-cancel";
 
 /** One result set of a statement: its rows keyed by its unique column names, and their declared types. */
@@ -546,6 +547,12 @@ export class DocumentColumn {
     return cell;
   };
 
+  /** Reads a cell that stays `value`, the server's text, and so needs none held. */
+  readonly leave = (value: string): string => {
+    if (this.carried.bytes <= PAGE_MAX_BYTES) this.hold("");
+    return value;
+  };
+
   /** Adds the entry of one cell: `text`, or the empty one of a cell that has none. */
   private hold(text: string): void {
     const bytes = Buffer.byteLength(text);
@@ -593,6 +600,11 @@ const ELEMENT_READERS: ReadonlyMap<number, (text: string) => unknown> = new Map(
   [JSONB_ARRAY_OID, parsedJson],
   [NUMERIC_ARRAY_OID, numericElement],
 ]);
+
+/** Whether a column of the type `oid` is read as a list, as every array is that the pool or `pg-types` has a parser for. */
+function readsLists(oid: number): boolean {
+  return Array.isArray(POOL_TYPE_PARSERS.getTypeParser(oid, "text")("{}"));
+}
 
 /** An array read as `text[]` (nested for more dimensions, NULL kept), each element read by `readElement`. */
 function readElements(element: unknown, readElement: (text: string) => unknown): unknown {
@@ -838,8 +850,23 @@ async function sendCallerStatement(
     readers.push(reader);
     return reader?.read ?? POOL_TYPE_PARSERS.getTypeParser(oid, format);
   };
-  const query = new CallerQuery(client, { ...statement, types: { getTypeParser } }, params, (error) =>
-    mapDriverError(error, { text: statement.text, countsBytes: byteCountingClients.has(client) }),
+  const nestedAmong = (fields: readonly PgFieldMetadata[]): NestedColumns => {
+    // `pg` asked for the parsers of these columns just now.
+    const asked = readers.slice(readers.length - fields.length);
+    const nested = new Map<number, CellReader>();
+    for (const [index, { dataTypeID }] of fields.entries()) {
+      const document = asked[index];
+      if (document !== undefined) nested.set(index, document.leave);
+      else if (dataTypeID !== undefined && readsLists(dataTypeID)) nested.set(index, (text) => text);
+    }
+    return nested;
+  };
+  const query = new CallerQuery(
+    client,
+    { ...statement, types: { getTypeParser } },
+    params,
+    (error) => mapDriverError(error, { text: statement.text, countsBytes: byteCountingClients.has(client) }),
+    nestedAmong,
   );
   client.query(query);
   await query.firstPart();
@@ -4275,9 +4302,11 @@ export class PostgresSession {
           if (!query.ended) return;
           const notices = takeNotices(client);
           refuseCopiedOut(notices);
+          const { warnings = [] } = noticesAsWarnings(notices);
+          if (query.stayedText.size > 0) warnings.push(staysTextWarning([...query.stayedText]));
           return {
             rowCount: query.count,
-            ...noticesAsWarnings(notices),
+            ...(warnings.length > 0 && { warnings }),
             ...(query.leftOut > 0 && { laterResults: query.leftOut }),
           };
         } finally {
