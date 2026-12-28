@@ -5,6 +5,7 @@
  * label is JSON so the NUL shows in the test name (#1107).
  */
 import { beforeEach, describe, expect, test } from "bun:test";
+import { createRequire } from "node:module";
 import { buildRedisConnectionOptions } from "../../src/connection-options";
 import { RefusedBeforeSendError } from "../../src/kinds";
 import { executeRedis, openRedisSession, type RedisSession } from "../../src/session";
@@ -58,6 +59,8 @@ describe("query()", () => {
       "BZPOPMIN ranks 0",
       "BZPOPMAX ranks 0",
       "BZMPOP 0 1 ranks MIN",
+      "BZMOVE ranks done MIN 0",
+      "BLMOVEM queue done LEFT RIGHT 0",
       "WAIT 1 0",
       "WAITAOF 0 1 0",
       "XREAD BLOCK 0 STREAMS events $",
@@ -119,7 +122,18 @@ describe("each refusal's words", () => {
   });
 
   test("a command that holds the connection names itself, a stream read by its BLOCK option", () => {
-    for (const command of ["BLPOP", "BRPOP", "BRPOPLPUSH", "BLMOVE", "BLMPOP", "BZPOPMIN", "BZPOPMAX", "BZMPOP"]) {
+    for (const command of [
+      "BLPOP",
+      "BRPOP",
+      "BRPOPLPUSH",
+      "BLMOVE",
+      "BLMPOP",
+      "BZPOPMIN",
+      "BZPOPMAX",
+      "BZMPOP",
+      "BZMOVE",
+      "BLMOVEM",
+    ]) {
       expect(sharedConnectionRefusal(command, [])).toBe(
         `${command} is not run here: every other request on the shared connection would wait until it returns.`,
       );
@@ -131,5 +145,17 @@ describe("each refusal's words", () => {
     expect(sharedConnectionRefusal("XREADGROUP", ["GROUP", "g", "c", "BLOCK", "0", "STREAMS", "s", ">"])).toBe(
       "XREADGROUP BLOCK is not run here: every other request on the shared connection would wait until it returns.",
     );
+  });
+
+  // Read through ioredis, so it is the table of the driver's own version: a bump that flags one more blocking command
+  // fails here until the console refuses it (#46). The BLOCK option is what makes a stream read block.
+  test("every command ioredis flags as blocking is refused", () => {
+    const { hasFlag, list } = createRequire(import.meta.resolve("ioredis"))("@ioredis/commands") as {
+      hasFlag(command: string, flag: string): boolean;
+      list: readonly string[];
+    };
+    const blocking = list.filter((command) => hasFlag(command, "blocking"));
+    expect(blocking).toContain("blpop");
+    expect(blocking.filter((command) => sharedConnectionRefusal(command, ["BLOCK", "0"]) === null)).toEqual([]);
   });
 });
