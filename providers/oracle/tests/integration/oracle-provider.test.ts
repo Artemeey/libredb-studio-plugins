@@ -71,6 +71,7 @@ import type { OracleObjectModel, OracleSession } from "../../src/session";
 import { ORACLE_TEST_GRAMMAR } from "../helpers/grammar";
 import { assertObjectSurface } from "../helpers/object-surface";
 import { openContext } from "../helpers/open-context";
+import { makeTlsMaterial } from "../helpers/tls-material";
 
 // ---------------------------------------------------------------------------
 // Mock oracledb BEFORE loading the provider
@@ -932,34 +933,27 @@ describe("OracleProvider", () => {
     });
 
     test("the CA and client certificate bundle reaches the driver as one walletContent PEM", async () => {
+      const { ca, client } = makeTlsMaterial();
       const attrs = await connectWithSSL({
         mode: "verify-full",
-        caCert: "-----BEGIN CERTIFICATE-----ca-----END CERTIFICATE-----",
-        clientCert: "-----BEGIN CERTIFICATE-----client-----END CERTIFICATE-----",
-        // Deliberately not a PEM header: `-----BEGIN PRIVATE KEY-----` alone, with no material
-        // after it, is enough for gitleaks' `private-key` rule, so the realistic string fails the
-        // Secret Scan gate for a secret that does not exist (the same reason the Cassandra
-        // package's tests/unit/wire.test.ts writes no PEM header for its key). These assertions are about which
-        // option name carries the value, not what the value looks like.
-        clientKey: "client-key-pem",
+        caCert: ca.cert,
+        clientCert: client.cert,
+        clientKey: client.key,
       });
-      expect(attrs.walletContent).toBe(
-        "-----BEGIN CERTIFICATE-----ca-----END CERTIFICATE-----\n" +
-          "-----BEGIN CERTIFICATE-----client-----END CERTIFICATE-----\n" +
-          "client-key-pem",
-      );
+      expect(attrs.walletContent).toBe([client.cert, client.key, ca.cert].join("\n"));
     });
 
     test("a pasted connect string keeps its own protocol, and still gets the wallet", async () => {
       // Rewriting the string the user typed would drop what only they know (a full TNS
       // descriptor, a wallet_location, an SDU), so the protocol in it is the answer.
       // The wallet and the DN-match flag are separate pool attributes and still apply.
+      const { ca } = makeTlsMaterial();
       const attrs = await connectWithSSL(
-        { mode: "verify-full", caCert: "-----BEGIN CERTIFICATE-----ca-----END CERTIFICATE-----" },
+        { mode: "verify-full", caCert: ca.cert },
         { connectionString: "tcps://prod.example.net:2484/PDB1" },
       );
       expect(attrs.connectString).toBe("tcps://prod.example.net:2484/PDB1");
-      expect(attrs.walletContent).toBe("-----BEGIN CERTIFICATE-----ca-----END CERTIFICATE-----");
+      expect(attrs.walletContent).toBe(ca.cert);
       expect(attrs.sslServerDNMatch).toBe(true);
     });
   });

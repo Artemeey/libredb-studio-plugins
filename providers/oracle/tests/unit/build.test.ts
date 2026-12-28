@@ -34,6 +34,7 @@ import {
 } from "../../build-steps.mjs";
 import manifest from "../../libredb-provider.json" with { type: "json" };
 import { isSdkInput, renderNotices } from "../../notices.mjs";
+import { CLIENT_NAME, makeTlsMaterial } from "../helpers/tls-material";
 
 const PACKAGE = path.resolve(import.meta.dir, "../..");
 const BUILTINS = new Set(builtinModules);
@@ -507,7 +508,7 @@ describe("the build", () => {
   });
 
   test(
-    "the driver's source carries the repository's patch into the bundle: a packet refused is refused on the stream it came from",
+    "the driver's source carries the repository's patch into the bundle: a packet refused is refused on the stream it came from, and TLS takes the wallet by its parts",
     () => {
       // patches/oracledb@26.2.0.patch gives `rejectInvalidPacket` the stream as its first parameter and destroys that
       // stream, where the unpatched driver destroyed `this.stream`, which a graceful disconnect has already cleared.
@@ -517,6 +518,94 @@ describe("the build", () => {
       expect(ntTcp).toContain("rejectInvalidPacket(stream, ");
       expect(bundle).toMatch(/rejectInvalidPacket\(([\w$]+),[\w$]+\)\{[^}]*\b\1\.destroy\(\)/);
       expect(bundle).not.toMatch(/rejectInvalidPacket\([\w$]+\)\{/);
+      // The patch's `walletOptions` says which part of the wallet is the certificate, the key and the CA, where the
+      // unpatched driver handed the whole of it as each (tests/integration/tls-certificates.test.ts).
+      expect(bundle).toContain("walletOptions(){");
+      expect(bundle).not.toMatch(/\bca:this\.atts\.wallet\b/);
+    },
+    BUILD_BOUND_MS,
+  );
+
+  test(
+    "a second TLS handshake on the same socket, which Oracle's own listener asks for, takes the certificates as the first does",
+    () => {
+      const { ca, otherCa, server, client } = makeTlsMaterial();
+      writeFileSync(path.join(scratch, "tls.json"), JSON.stringify({ ca, otherCa, server, client }));
+      // The server answers the CONNECT of a client with a RESEND that asks for TLS anew, and notes who spoke to it. The
+      // second time its certificate is the one `second` names. Bun gives one socket no second handshake.
+      const probe = `
+        import { readFileSync } from "node:fs";
+        import { createServer } from "node:net";
+        import { Duplex } from "node:stream";
+        import { TLSSocket } from "node:tls";
+        const { ca, otherCa, server, client } = JSON.parse(readFileSync("tls.json", "utf8"));
+        const { default: record } = await import("./out/dist/index.mjs");
+        const RESEND_UNDER_NEW_TLS = Buffer.from([0, 8, 0, 0, 11, 8, 0, 0]);
+        let spoke = [];
+        function encrypt(raw, shown, onConnect) {
+          const wire = new Duplex({ read() {}, write: (chunk, _encoding, done) => raw.write(chunk, done) });
+          const take = (chunk) => wire.push(chunk);
+          raw.on("data", take);
+          const secure = new TLSSocket(wire, { isServer: true, ...shown, ca: ca.cert, requestCert: true, rejectUnauthorized: false });
+          secure.on("error", () => raw.destroy());
+          secure.once("data", (packet) => {
+            spoke.push([packet[4], secure.getPeerCertificate().subject?.CN ?? null]);
+            raw.off("data", take);
+            onConnect(secure);
+          });
+        }
+        async function opened(second, tls) {
+          spoke = [];
+          const listener = createServer((raw) => {
+            raw.on("error", () => {});
+            encrypt(raw, server, (first) => {
+              encrypt(raw, second, () => raw.destroy());
+              first.write(RESEND_UNDER_NEW_TLS);
+            });
+          });
+          await new Promise((resolve) => listener.listen(0, "127.0.0.1", resolve));
+          const password = crypto.randomUUID();
+          try {
+            await record.impl.open({
+              deadline: Date.now() + 10_000,
+              signal: AbortSignal.timeout(10_000),
+              env: { get: () => undefined },
+              engine: "oracle",
+              connectionId: "twice",
+              connection: { host: "localhost", port: listener.address().port, user: "reader", password, serviceName: "FREEPDB1" },
+              tls: { mode: "verify-full", caCert: ca.cert, ...tls },
+              egress: { blocksPrivateHosts: false, source: "default" },
+              trust: { certificates: [] },
+              policy: { readOnly: false, sendsStatements: true, refuseWrites: false, managed: false },
+            });
+            return "opened";
+          } catch (error) {
+            return [spoke, error.message.match(/NJS-506|NJS-500/)?.[0] ?? error.message];
+          }
+        }
+        const pair = { clientCert: client.cert, clientKey: client.key };
+        console.log(JSON.stringify([await opened(server, {}), await opened(server, pair), await opened(otherCa, pair)]));
+        process.exit(0);
+      `;
+      const run = runNode(probe, scratch);
+      expect([run.exitCode, run.stderr]).toEqual([0, ""]);
+      expect(JSON.parse(run.stdout)).toEqual([
+        [
+          [
+            [1, null],
+            [1, null],
+          ],
+          "NJS-500",
+        ],
+        [
+          [
+            [1, CLIENT_NAME],
+            [1, CLIENT_NAME],
+          ],
+          "NJS-500",
+        ],
+        [[[1, CLIENT_NAME]], "NJS-506"],
+      ]);
     },
     BUILD_BOUND_MS,
   );
@@ -742,7 +831,7 @@ describe("Studio's patch of oracledb", () => {
     expect(PATCH_FILE).toBe("patches/oracledb@26.2.0.patch");
     const text = readFileSync(path.join(PACKAGE, PATCH_FILE), "utf8");
     expect(createHash("sha256").update(text).digest("hex")).toBe(
-      "9eed68213d16b8a45c1ccb1e10d9a60a7523298f529936c1608c578f04587626",
+      "d7d49dba7fc68da135c99f8c6a7ec5b28acd1c10ef8cbd75be6739b937c0a118",
     );
     const patch = parsePatch(text);
     expect(patch.map(({ file }) => file)).toEqual(PATCHED_FILES);

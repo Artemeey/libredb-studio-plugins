@@ -22,7 +22,10 @@ A pasted `oracle://` URL fills the host, port, user and database from the manife
 
 TLS modes are `disable`, `require`, `verify-system`, `verify-ca` and `verify-full`.
 `verify-system` and `verify-full` also match the server certificate's name (`sslServerDNMatch`); `require` and `verify-ca` do not.
-A CA, client certificate and client key the connection carries are handed to the driver together as wallet content.
+A CA certificate the connection carries checks the server in place of the runtime's own authorities, and a client certificate is shown with its key.
+Each of the three fields is read for what it is for alone, so a private key pasted with the CA, or a chain pasted with the client's key, changes nothing.
+Oracle's own TCPS listener asks for a second TLS handshake on the same socket: under Node.js, which Studio's image runs, it is given, and under Bun 1.5.0 the open fails there with "Invalid socket".
+In Thick mode the Oracle client library reads its own wallet, and none of these certificates reaches it.
 An SSH tunnel is offered.
 
 Thick mode is the operator's opt-in: the environment variable `ORACLE_CLIENT_LIB_DIR`, which the manifest declares under `runtime.env`, names an Oracle Instant Client directory, and the first session opened with it set loads Thick mode for the whole process (`src/thick-mode.ts`).
@@ -59,6 +62,7 @@ The manifest ships the Thick mode addon for macOS arm64, Linux arm64 and x64 on 
   Without the second one the server answers no row and no error, which is refused the same way, never shown as an empty list.
 - A connection that names no database where the listener knows no `ORCL` and has no default service.
 - A connect string that names a wallet directory (`wallet_location`, `MY_WALLET_DIRECTORY` or `WALLET_LOCATION`), in any spelling the driver reads; the certificates are set in the SSL / TLS settings, and `SYSTEM` is accepted.
+- Beside a TLS mode that encrypts, a client certificate without its key, a key without its certificate or of another one, a key that needs a passphrase, and a certificate field that holds no certificate.
 - Beside a TLS mode that encrypts, a connect string that does not ask for TCPS at every address, or a TNS alias.
 - Beside `verify-system` or `verify-full`, a connect string that turns the server name check off (`SSL_SERVER_DN_MATCH` off or `SSL_ALLOW_WEAK_DN_MATCH` on).
 - A read-only statement on a session not opened under the agent read-only profile, and an estimating plan for the agent.
@@ -78,7 +82,11 @@ The manifest ships the Thick mode addon for macOS arm64, Linux arm64 and x64 on 
 ## Measured against a live server
 
 `tests/live/oracle-server-level.ts` (`live:server-level`) creates pluggable databases and common users on a server the caller names, and checks the list, each listed name, each refusal above and an `ORCL` outside the root, with and without a `DB_DOMAIN`.
-It was run on Oracle AI Database 26ai Free 23.26.4.0.0 in Thin mode; Thick mode, a server before 21c, RAC and a TLS listener were not.
+It was run on Oracle AI Database 26ai Free 23.26.4.0.0 in Thin mode; Thick mode, a server before 21c and RAC were not.
+
+TLS was checked by hand against the TCPS listener of that server, under Node.js 24.24.0, in TLS 1.2 and 1.3.
+`require`, `verify-ca` and `verify-full` open with the server's CA, `verify-system` where that CA is one of the runtime's own authorities, and a listener that asks for a client certificate is given it.
+Another CA, another name under `verify-full` and a client without the certificate are refused.
 
 `tests/live/oracle-zoneless-values.ts` runs against a server the caller names (`ORACLE_TEST_PORT`, `ORACLE_TEST_PASSWORD`); its run line starts `gvenzl/oracle-free:slim`, with no version tag.
 Under the process zones UTC, Europe/Istanbul and America/Los_Angeles it asserts that `DATE` and `TIMESTAMP` read through the package as the server's own `TO_CHAR` text, that the raw driver value is still the shifted `Date`, and that `TIMESTAMP WITH TIME ZONE` still arrives as a `Date`.

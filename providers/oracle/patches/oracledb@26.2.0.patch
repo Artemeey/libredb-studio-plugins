@@ -1,8 +1,22 @@
 diff --git a/lib/thin/sqlnet/ntTcp.js b/lib/thin/sqlnet/ntTcp.js
-index 31a67c8ecae035922ae8358341bac5e41bcaa152..e19bf6effc5cf6ff326d17d2bded27d501b7938c 100644
+index 31a67c8ecae035922ae8358341bac5e41bcaa152..8cc8c5d811e2a01cf7e357dac78e21277859b886 100644
 --- a/lib/thin/sqlnet/ntTcp.js
 +++ b/lib/thin/sqlnet/ntTcp.js
-@@ -548,14 +548,17 @@ class NTTCP {
+@@ -358,12 +358,7 @@ class NTTCP {
+         if (this.atts.sslAllowWeakDNMatch || this.ezTls)
+           this.doDNMatch = false; //Don't match initial connect
+         try {
+-          const tlsOptions = {
+-            cert: this.atts.wallet,
+-            key: this.atts.wallet,
+-            passphrase: this.atts.walletPassword,
+-            ca: this.atts.wallet,
+-          };
++          const tlsOptions = this.walletOptions();
+           /* EZTLS can use Node.js default TLS context when no wallet is
+            * configured. */
+           secureContext = tls.createSecureContext(
+@@ -548,14 +543,17 @@ class NTTCP {
  
    /**
     * Reject invalid packet and clean up
@@ -22,7 +36,7 @@ index 31a67c8ecae035922ae8358341bac5e41bcaa152..e19bf6effc5cf6ff326d17d2bded27d5
      this._notifyWaiters();
      return null;
    }
-@@ -574,6 +577,8 @@ class NTTCP {
+@@ -574,6 +572,8 @@ class NTTCP {
    startRead() {
      let tempBuf;
      this.packets = [];
@@ -31,7 +45,7 @@ index 31a67c8ecae035922ae8358341bac5e41bcaa152..e19bf6effc5cf6ff326d17d2bded27d5
      this._addStreamListener('data', (chunk) => {
  
        if (this.ezTlsResponseBuffer || this.ezTlsKeyVerifier) {
-@@ -601,7 +606,7 @@ class NTTCP {
+@@ -601,7 +601,7 @@ class NTTCP {
            chunk = parsedResponse.remainder.length ?
              Buffer.concat([clear, parsedResponse.remainder]) : clear;
          } catch (err) {
@@ -40,7 +54,7 @@ index 31a67c8ecae035922ae8358341bac5e41bcaa152..e19bf6effc5cf6ff326d17d2bded27d5
            return;
          }
        }
-@@ -624,13 +629,13 @@ class NTTCP {
+@@ -624,13 +624,13 @@ class NTTCP {
          }
  
          if (len < PACKET_HEADER_SIZE) {
@@ -56,3 +70,44 @@ index 31a67c8ecae035922ae8358341bac5e41bcaa152..e19bf6effc5cf6ff326d17d2bded27d5
            break;
          }
  
+@@ -704,6 +704,26 @@ class NTTCP {
+     }
+   }
+ 
++  /**
++   * The TLS options of the wallet, a PEM text. One without a private key holds
++   * only the certificates the server is checked by, and no client certificate
++   * is shown. In one with a key those stand behind the key, and where none
++   * stands there the runtime's own authorities check the server.
++   */
++  walletOptions() {
++    const { wallet, walletPassword } = this.atts;
++    const key = /-----END [A-Z ]*PRIVATE KEY-----/.exec(wallet);
++    if (key === null)
++      return { ca: wallet };
++    const authorities = wallet.slice(key.index + key[0].length).trim();
++    return {
++      cert: wallet,
++      key: wallet,
++      passphrase: walletPassword,
++      ca: authorities || undefined,
++    };
++  }
++
+   /**
+    * TLS renegotiate
+    * @returns Promise
+@@ -713,12 +733,7 @@ class NTTCP {
+     this.checkErr();
+     try {
+       this.doDNMatch = true;
+-      const secureContext = tls.createSecureContext({
+-        cert: this.atts.wallet,
+-        key: this.atts.wallet,
+-        passphrase: this.atts.walletPassword,
+-        ca: this.atts.wallet,
+-      });
++      const secureContext = tls.createSecureContext(this.walletOptions());
+       initTLSDone = true;
+       await this.tlsConnect(secureContext, this.connStream);
+       if (this.ezTls) {
