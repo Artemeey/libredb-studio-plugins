@@ -222,6 +222,13 @@
         "tests/live/*.ts"
       ]
     },
+    "providers/nats": {
+      "entry": [
+        "tests/**/*.test.ts",
+        "tests/helpers/bounds-child.ts",
+        "tests/live/checks.ts"
+      ]
+    },
     "providers/neo4j": {
       "entry": [
         "tests/**/*.test.ts",

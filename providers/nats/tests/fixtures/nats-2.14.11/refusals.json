@@ -1,0 +1,111 @@
+{
+  "api": {
+    "no such stream": {
+      "subject": "$JS.API.STREAM.INFO.NONE",
+      "payload": "",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"error\":{\"code\":404,\"err_code\":10059,\"description\":\"stream not found\"},\"total\":0,\"offset\":0,\"limit\":0}"
+        }
+      ]
+    },
+    "no such stream for its consumers": {
+      "subject": "$JS.API.CONSUMER.LIST.NONE",
+      "payload": "{\"offset\":0}",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.consumer_list_response\",\"error\":{\"code\":404,\"err_code\":10059,\"description\":\"stream not found\"},\"total\":0,\"offset\":0,\"limit\":0,\"consumers\":[]}"
+        }
+      ]
+    },
+    "no such stream for a message": {
+      "subject": "$JS.API.STREAM.MSG.GET.NONE",
+      "payload": "{\"seq\":1,\"next_by_subj\":\">\"}",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"error\":{\"code\":404,\"err_code\":10059,\"description\":\"stream not found\"}}"
+        }
+      ]
+    },
+    "no message": {
+      "subject": "$JS.API.STREAM.MSG.GET.EMPTY",
+      "payload": "{\"seq\":1,\"next_by_subj\":\">\"}",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"error\":{\"code\":404,\"err_code\":10037,\"description\":\"no message found\"}}"
+        }
+      ]
+    },
+    "a text that is no JSON": {
+      "subject": "$JS.API.STREAM.INFO.ORDERS",
+      "payload": "{",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"error\":{\"code\":400,\"err_code\":10025,\"description\":\"invalid JSON: unexpected EOF\"},\"total\":0,\"offset\":0,\"limit\":0}"
+        }
+      ]
+    },
+    "a request without its members": {
+      "subject": "$JS.API.STREAM.MSG.GET.ORDERS",
+      "payload": "{}",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"error\":{\"code\":400,\"err_code\":10003,\"description\":\"bad request\"}}"
+        }
+      ]
+    },
+    "an account without JetStream": {
+      "subject": "$JS.API.INFO",
+      "payload": "",
+      "answers": [
+        {
+          "body": "{\"type\":\"io.nats.jetstream.api.v1.account_info_response\",\"error\":{\"code\":503,\"err_code\":10039,\"description\":\"JetStream not enabled for account\"}}"
+        }
+      ]
+    },
+    "no direct reads": {
+      "subject": "$JS.API.DIRECT.GET.PLAIN",
+      "payload": "{\"seq\":1,\"batch\":1,\"next_by_subj\":\">\"}",
+      "answers": [
+        {
+          "header": "NATS/1.0 503\r\nNats-Subject: $JS.API.DIRECT.GET.PLAIN\r\n\r\n",
+          "body": ""
+        }
+      ]
+    },
+    "no message to read directly": {
+      "subject": "$JS.API.DIRECT.GET.EMPTY",
+      "payload": "{\"seq\":1,\"batch\":1,\"next_by_subj\":\">\"}",
+      "answers": [
+        {
+          "header": "NATS/1.0 404 Message Not Found\r\n\r\n",
+          "body": ""
+        }
+      ]
+    },
+    "a direct read without its members": {
+      "subject": "$JS.API.DIRECT.GET.ORDERS",
+      "payload": "{}",
+      "answers": [
+        {
+          "header": "NATS/1.0 408 Empty Request\r\n\r\n",
+          "body": ""
+        }
+      ]
+    }
+  },
+  "errors": {
+    "a wrong password": [
+      "-ERR 'Authorization Violation'"
+    ],
+    "a subject the user may not publish to": [
+      "-ERR 'Permissions Violation for Publish to \"$JS.API.STREAM.LIST\"'"
+    ],
+    "a subject the user may not subscribe to": [
+      "-ERR 'Permissions Violation for Subscription to \"_INBOX.a.*\"'"
+    ],
+    "a word that is none": [
+      "-ERR 'Unknown Protocol Operation'"
+    ]
+  }
+}

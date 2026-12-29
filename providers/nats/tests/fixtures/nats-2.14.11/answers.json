@@ -1,0 +1,441 @@
+{
+  "$JS.API.STREAM.LIST {\"offset\":0}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_list_response\",\"total\":12,\"offset\":0,\"limit\":256,\"streams\":[{\"config\":{\"name\":\"BIG\",\"subjects\":[\"big.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.293208139Z\",\"state\":{\"messages\":6,\"bytes\":6000210,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.308122238Z\",\"last_seq\":6,\"last_ts\":\"2026-12-29T09:52:29.324994528Z\",\"num_subjects\":1,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363600592Z\"},{\"config\":{\"name\":\"BIGPLAIN\",\"subjects\":[\"bigplain.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":false,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.293755096Z\",\"state\":{\"messages\":6,\"bytes\":6000240,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.329457612Z\",\"last_seq\":6,\"last_ts\":\"2026-12-29T09:52:29.337105681Z\",\"num_subjects\":1,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363600977Z\"},{\"config\":{\"name\":\"COPY\",\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":10,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"mirror\":{\"name\":\"ORDERS\"},\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":true,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.294641464Z\",\"state\":{\"messages\":0,\"bytes\":0,\"first_seq\":0,\"first_ts\":\"0001-01-01T00:00:00Z\",\"last_seq\":0,\"last_ts\":\"0001-01-01T00:00:00Z\",\"consumer_count\":0},\"mirror\":{\"name\":\"ORDERS\",\"lag\":0,\"active\":-1},\"ts\":\"2026-12-29T09:52:29.363601735Z\"},{\"config\":{\"name\":\"EDGE\",\"subjects\":[\"edge.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.292479424Z\",\"state\":{\"messages\":7,\"bytes\":415,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.302884302Z\",\"last_seq\":7,\"last_ts\":\"2026-12-29T09:52:29.302904172Z\",\"num_subjects\":7,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363602068Z\"},{\"config\":{\"name\":\"EMPTY\",\"subjects\":[\"empty.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.294343627Z\",\"state\":{\"messages\":0,\"bytes\":0,\"first_seq\":0,\"first_ts\":\"0001-01-01T00:00:00Z\",\"last_seq\":0,\"last_ts\":\"0001-01-01T00:00:00Z\",\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363602993Z\"},{\"config\":{\"name\":\"HIGH\",\"subjects\":[\"high.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"first_seq\":9007199254740993,\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.295160411Z\",\"state\":{\"messages\":3,\"bytes\":126,\"first_seq\":9007199254740993,\"first_ts\":\"2026-12-29T09:52:29.302921691Z\",\"last_seq\":9007199254740995,\"last_ts\":\"2026-12-29T09:52:29.302938318Z\",\"num_subjects\":1,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363603621Z\"},{\"config\":{\"name\":\"KV_config\",\"description\":\"Settings\",\"subjects\":[\"$KV.config.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":5,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":true,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.355121799Z\",\"state\":{\"messages\":8,\"bytes\":513,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.355702337Z\",\"last_seq\":9,\"last_ts\":\"2026-12-29T09:52:29.355776945Z\",\"num_subjects\":6,\"num_deleted\":1,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363603809Z\"},{\"config\":{\"name\":\"KV_none\",\"subjects\":[\"$KV.none.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":5,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":true,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.355457734Z\",\"state\":{\"messages\":0,\"bytes\":0,\"first_seq\":0,\"first_ts\":\"0001-01-01T00:00:00Z\",\"last_seq\":0,\"last_ts\":\"0001-01-01T00:00:00Z\",\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.363604162Z\"},{\"config\":{\"name\":\"OBJ_files\",\"subjects\":[\"$O.files.C.\\u003e\",\"$O.files.M.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.355878266Z\",\"state\":{\"messages\":5,\"bytes\":1002,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.356176921Z\",\"last_seq\":5,\"last_ts\":\"2026-12-29T09:52:29.356241982Z\",\"num_subjects\":5,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.36360463Z\"},{\"config\":{\"name\":\"ORDERS\",\"description\":\"Orders\",\"subjects\":[\"orders.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":2592000000000000,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.289518981Z\",\"state\":{\"messages\":916,\"bytes\":60120,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.296121822Z\",\"last_seq\":1000,\"last_ts\":\"2026-12-29T09:52:29.299906838Z\",\"num_subjects\":3,\"num_deleted\":84,\"consumer_count\":1},\"ts\":\"2026-12-29T09:52:29.363605061Z\"},{\"config\":{\"name\":\"PLAIN\",\"subjects\":[\"plain.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":false,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.291901594Z\",\"state\":{\"messages\":300,\"bytes\":13692,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.300030267Z\",\"last_seq\":300,\"last_ts\":\"2026-12-29T09:52:29.302958668Z\",\"num_subjects\":4,\"consumer_count\":0},\"ts\":\"2026-12-29T09:52:29.36360533Z\"},{\"config\":{\"name\":\"WORK\",\"subjects\":[\"work.\\u003e\"],\"retention\":\"workqueue\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":false,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.req.level\":\"0\"}},\"created\":\"2026-12-29T09:52:29.292179158Z\",\"state\":{\"messages\":20,\"bytes\":871,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.302922155Z\",\"last_seq\":20,\"last_ts\":\"2026-12-29T09:52:29.302950984Z\",\"num_subjects\":1,\"consumer_count\":1},\"ts\":\"2026-12-29T09:52:29.363605516Z\"}]}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.ORDERS": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"ORDERS\",\"description\":\"Orders\",\"subjects\":[\"orders.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":2592000000000000,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.289518981Z\",\"state\":{\"messages\":916,\"bytes\":60120,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.296121822Z\",\"last_seq\":1000,\"last_ts\":\"2026-12-29T09:52:29.299906838Z\",\"num_subjects\":3,\"num_deleted\":84,\"consumer_count\":1},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.366401231Z\"}"
+    }
+  ],
+  "$JS.API.CONSUMER.LIST.ORDERS {\"offset\":0}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.consumer_list_response\",\"total\":1,\"offset\":0,\"limit\":256,\"consumers\":[{\"stream_name\":\"ORDERS\",\"name\":\"audit\",\"created\":\"2026-12-29T09:52:29.354154834Z\",\"config\":{\"durable_name\":\"audit\",\"name\":\"audit\",\"description\":\"Audit\",\"deliver_policy\":\"all\",\"ack_policy\":\"explicit\",\"ack_wait\":30000000000,\"max_deliver\":-1,\"filter_subjects\":[\"orders.eu\",\"orders.us\"],\"replay_policy\":\"instant\",\"max_waiting\":512,\"max_ack_pending\":1000,\"num_replicas\":0,\"metadata\":{\"_nats.req.level\":\"0\"}},\"delivered\":{\"consumer_seq\":0,\"stream_seq\":0},\"ack_floor\":{\"consumer_seq\":0,\"stream_seq\":0},\"num_ack_pending\":0,\"num_redelivered\":0,\"num_waiting\":0,\"num_pending\":611,\"ts\":\"2026-12-29T09:52:29.362440773Z\"}]}"
+    }
+  ],
+  "$JS.API.INFO": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.account_info_response\",\"memory\":0,\"storage\":12077189,\"reserved_memory\":0,\"reserved_storage\":0,\"streams\":12,\"consumers\":2,\"limits\":{\"max_memory\":-1,\"max_storage\":-1,\"max_streams\":-1,\"max_consumers\":-1,\"max_ack_pending\":-1,\"memory_max_stream_bytes\":-1,\"storage_max_stream_bytes\":-1,\"max_bytes_required\":false},\"api\":{\"level\":4,\"total\":105,\"errors\":0}}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":1,\"batch\":20,\"max_bytes\":1048576,\"next_by_subj\":\">\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 1\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296121822Z\r\nNats-Num-Pending: 915\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":1,\"total\":1.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 2\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296129689Z\r\nNats-Num-Pending: 914\r\nNats-Last-Sequence: 1\r\n\r\n",
+      "body": "{\"id\":2,\"total\":3}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.asia\r\nNats-Sequence: 6\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296135875Z\r\nNats-Num-Pending: 913\r\nNats-Last-Sequence: 2\r\n\r\n",
+      "body": "{\"id\":6,\"total\":9}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 7\r\nNats-Time-Stamp: 2026-12-29T09:52:29.29613661Z\r\nNats-Num-Pending: 912\r\nNats-Last-Sequence: 6\r\n\r\n",
+      "body": "{\"id\":7,\"total\":10.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 8\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296142978Z\r\nNats-Num-Pending: 911\r\nNats-Last-Sequence: 7\r\n\r\n",
+      "body": "{\"id\":8,\"total\":12}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.asia\r\nNats-Sequence: 9\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296143751Z\r\nNats-Num-Pending: 910\r\nNats-Last-Sequence: 8\r\n\r\n",
+      "body": "{\"id\":9,\"total\":13.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nTrace: t10\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 10\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296146437Z\r\nNats-Num-Pending: 909\r\nNats-Last-Sequence: 9\r\n\r\n",
+      "body": "{\"id\":10,\"total\":15}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 11\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296147538Z\r\nNats-Num-Pending: 908\r\nNats-Last-Sequence: 10\r\n\r\n",
+      "body": "{\"id\":11,\"total\":16.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.asia\r\nNats-Sequence: 12\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296148231Z\r\nNats-Num-Pending: 907\r\nNats-Last-Sequence: 11\r\n\r\n",
+      "body": "{\"id\":12,\"total\":18}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 13\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296148919Z\r\nNats-Num-Pending: 906\r\nNats-Last-Sequence: 12\r\n\r\n",
+      "body": "{\"id\":13,\"total\":19.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 14\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296149618Z\r\nNats-Num-Pending: 905\r\nNats-Last-Sequence: 13\r\n\r\n",
+      "body": "{\"id\":14,\"total\":21}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.asia\r\nNats-Sequence: 15\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296150273Z\r\nNats-Num-Pending: 904\r\nNats-Last-Sequence: 14\r\n\r\n",
+      "body": "{\"id\":15,\"total\":22.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 16\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296150901Z\r\nNats-Num-Pending: 903\r\nNats-Last-Sequence: 15\r\n\r\n",
+      "body": "{\"id\":16,\"total\":24}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 17\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296151557Z\r\nNats-Num-Pending: 902\r\nNats-Last-Sequence: 16\r\n\r\n",
+      "body": "{\"id\":17,\"total\":25.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.asia\r\nNats-Sequence: 18\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296152303Z\r\nNats-Num-Pending: 901\r\nNats-Last-Sequence: 17\r\n\r\n",
+      "body": "{\"id\":18,\"total\":27}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 19\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296152932Z\r\nNats-Num-Pending: 900\r\nNats-Last-Sequence: 18\r\n\r\n",
+      "body": "{\"id\":19,\"total\":28.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nTrace: t20\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 20\r\nNats-Time-Stamp: 2026-12-29T09:52:29.2961539Z\r\nNats-Num-Pending: 899\r\nNats-Last-Sequence: 19\r\n\r\n",
+      "body": "{\"id\":20,\"total\":30}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.asia\r\nNats-Sequence: 21\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296154634Z\r\nNats-Num-Pending: 898\r\nNats-Last-Sequence: 20\r\n\r\n",
+      "body": "{\"id\":21,\"total\":31.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 22\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296155277Z\r\nNats-Num-Pending: 897\r\nNats-Last-Sequence: 21\r\n\r\n",
+      "body": "{\"id\":22,\"total\":33}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 23\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296155906Z\r\nNats-Num-Pending: 896\r\nNats-Last-Sequence: 22\r\n\r\n",
+      "body": "{\"id\":23,\"total\":34.5}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 896\r\nNats-Last-Sequence: 23\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":998,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nTrace: t1000\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 1000\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299906838Z\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":1000,\"total\":1500}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 1000\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":499,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 499\r\nNats-Time-Stamp: 2026-12-29T09:52:29.298030907Z\r\nNats-Num-Pending: 141\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":499,\"total\":748.5}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 141\r\nNats-Last-Sequence: 499\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":749,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 781\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299217851Z\r\nNats-Num-Pending: 73\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":781,\"total\":1171.5}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 73\r\nNats-Last-Sequence: 781\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":890,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 892\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299617461Z\r\nNats-Num-Pending: 36\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":892,\"total\":1338}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 36\r\nNats-Last-Sequence: 892\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":945,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 946\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299743045Z\r\nNats-Num-Pending: 18\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":946,\"total\":1419}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 18\r\nNats-Last-Sequence: 946\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":972,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 973\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299814739Z\r\nNats-Num-Pending: 9\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":973,\"total\":1459.5}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 9\r\nNats-Last-Sequence: 973\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":986,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 988\r\nNats-Time-Stamp: 2026-12-29T09:52:29.29984485Z\r\nNats-Num-Pending: 4\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":988,\"total\":1482}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 4\r\nNats-Last-Sequence: 988\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":993,\"batch\":1,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 994\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299866428Z\r\nNats-Num-Pending: 2\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":994,\"total\":1491}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 2\r\nNats-Last-Sequence: 994\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":994,\"batch\":3,\"max_bytes\":1048576,\"next_by_subj\":\"orders.eu\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 994\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299866428Z\r\nNats-Num-Pending: 2\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":994,\"total\":1491}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 997\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299868444Z\r\nNats-Num-Pending: 1\r\nNats-Last-Sequence: 994\r\n\r\n",
+      "body": "{\"id\":997,\"total\":1495.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nTrace: t1000\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 1000\r\nNats-Time-Stamp: 2026-12-29T09:52:29.299906838Z\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 997\r\n\r\n",
+      "body": "{\"id\":1000,\"total\":1500}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 1000\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.STREAM.MSG.GET.ORDERS {\"start_time\":\"2026-01-01T00:00:00Z\",\"next_by_subj\":\">\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"message\":{\"subject\":\"orders.eu\",\"seq\":1,\"data\":\"eyJpZCI6MSwidG90YWwiOjEuNX0=\",\"time\":\"2026-12-29T09:52:29.296121822Z\"}}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.ORDERS {\"seq\":1,\"batch\":2,\"max_bytes\":1048576,\"next_by_subj\":\">\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.eu\r\nNats-Sequence: 1\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296121822Z\r\nNats-Num-Pending: 915\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "{\"id\":1,\"total\":1.5}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: ORDERS\r\nNats-Subject: orders.us\r\nNats-Sequence: 2\r\nNats-Time-Stamp: 2026-12-29T09:52:29.296129689Z\r\nNats-Num-Pending: 914\r\nNats-Last-Sequence: 1\r\n\r\n",
+      "body": "{\"id\":2,\"total\":3}"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 914\r\nNats-Last-Sequence: 2\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.STREAM.INFO.PLAIN": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"PLAIN\",\"subjects\":[\"plain.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":false,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.291901594Z\",\"state\":{\"messages\":300,\"bytes\":13692,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.300030267Z\",\"last_seq\":300,\"last_ts\":\"2026-12-29T09:52:29.302958668Z\",\"num_subjects\":4,\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.366968797Z\"}"
+    }
+  ],
+  "$JS.API.STREAM.MSG.GET.PLAIN {\"seq\":1,\"next_by_subj\":\"plain.1\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"message\":{\"subject\":\"plain.1\",\"seq\":1,\"data\":\"cGxhaW4gMQ==\",\"time\":\"2026-12-29T09:52:29.300030267Z\"}}"
+    }
+  ],
+  "$JS.API.STREAM.MSG.GET.PLAIN {\"seq\":2,\"next_by_subj\":\"plain.1\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"message\":{\"subject\":\"plain.1\",\"seq\":5,\"data\":\"cGxhaW4gNQ==\",\"time\":\"2026-12-29T09:52:29.300047514Z\"}}"
+    }
+  ],
+  "$JS.API.STREAM.MSG.GET.PLAIN {\"seq\":3,\"next_by_subj\":\"plain.1\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"message\":{\"subject\":\"plain.1\",\"seq\":5,\"data\":\"cGxhaW4gNQ==\",\"time\":\"2026-12-29T09:52:29.300047514Z\"}}"
+    }
+  ],
+  "$JS.API.STREAM.MSG.GET.PLAIN {\"seq\":6,\"next_by_subj\":\"plain.1\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"message\":{\"subject\":\"plain.1\",\"seq\":9,\"data\":\"cGxhaW4gOQ==\",\"time\":\"2026-12-29T09:52:29.300050804Z\"}}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.HIGH": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"HIGH\",\"subjects\":[\"high.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"first_seq\":9007199254740993,\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.295160411Z\",\"state\":{\"messages\":3,\"bytes\":126,\"first_seq\":9007199254740993,\"first_ts\":\"2026-12-29T09:52:29.302921691Z\",\"last_seq\":9007199254740995,\"last_ts\":\"2026-12-29T09:52:29.302938318Z\",\"num_subjects\":1,\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.367578775Z\"}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.HIGH {\"seq\":9007199254740993,\"batch\":500,\"max_bytes\":1048576,\"next_by_subj\":\">\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: HIGH\r\nNats-Subject: high.x\r\nNats-Sequence: 9007199254740993\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302921691Z\r\nNats-Num-Pending: 2\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "high 1"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: HIGH\r\nNats-Subject: high.x\r\nNats-Sequence: 9007199254740994\r\nNats-Time-Stamp: 2026-12-29T09:52:29.30293707Z\r\nNats-Num-Pending: 1\r\nNats-Last-Sequence: 9007199254740993\r\n\r\n",
+      "body": "high 2"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: HIGH\r\nNats-Subject: high.x\r\nNats-Sequence: 9007199254740995\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302938318Z\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 9007199254740994\r\n\r\n",
+      "body": "high 3"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 9007199254740995\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.STREAM.INFO.EDGE": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"EDGE\",\"subjects\":[\"edge.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.292479424Z\",\"state\":{\"messages\":7,\"bytes\":415,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.302884302Z\",\"last_seq\":7,\"last_ts\":\"2026-12-29T09:52:29.302904172Z\",\"num_subjects\":7,\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.36805151Z\"}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.EDGE {\"seq\":1,\"batch\":500,\"max_bytes\":1048576,\"next_by_subj\":\">\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: EDGE\r\nNats-Subject: edge.text\r\nNats-Sequence: 1\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302884302Z\r\nNats-Num-Pending: 6\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "grüße, 世界"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: EDGE\r\nNats-Subject: edge.json\r\nNats-Sequence: 2\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302893793Z\r\nNats-Num-Pending: 5\r\nNats-Last-Sequence: 1\r\n\r\n",
+      "body": "{\"n\":9007199254740993,\"f\":1.10}"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: EDGE\r\nNats-Subject: edge.bytes\r\nNats-Sequence: 3\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302895538Z\r\nNats-Num-Pending: 4\r\nNats-Last-Sequence: 2\r\n\r\n",
+      "base64": "AP/+AQ=="
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: EDGE\r\nNats-Subject: edge.empty\r\nNats-Sequence: 4\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302896744Z\r\nNats-Num-Pending: 3\r\nNats-Last-Sequence: 3\r\n\r\n",
+      "body": ""
+    },
+    {
+      "header": "NATS/1.0\r\nA: 1\r\nA: 2\r\na: 3\r\nEmpty:\r\nNats-Stream: mine\r\nNats-Sequence: 1\r\nNats-Stream: EDGE\r\nNats-Subject: edge.headers\r\nNats-Sequence: 5\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302899099Z\r\nNats-Num-Pending: 2\r\nNats-Last-Sequence: 4\r\n\r\n",
+      "body": "x"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: EDGE\r\nNats-Subject: edge.quote\"x\r\nNats-Sequence: 6\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302901157Z\r\nNats-Num-Pending: 1\r\nNats-Last-Sequence: 5\r\n\r\n",
+      "body": "q"
+    },
+    {
+      "header": "NATS/1.0\r\nNats-Stream: EDGE\r\nNats-Subject: edge.üñí\r\nNats-Sequence: 7\r\nNats-Time-Stamp: 2026-12-29T09:52:29.302904172Z\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 6\r\n\r\n",
+      "body": "u"
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 7\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.STREAM.INFO.EMPTY": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"EMPTY\",\"subjects\":[\"empty.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.294343627Z\",\"state\":{\"messages\":0,\"bytes\":0,\"first_seq\":0,\"first_ts\":\"0001-01-01T00:00:00Z\",\"last_seq\":0,\"last_ts\":\"0001-01-01T00:00:00Z\",\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.368535354Z\"}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.NONE": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"error\":{\"code\":404,\"err_code\":10059,\"description\":\"stream not found\"},\"total\":0,\"offset\":0,\"limit\":0}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.ORDERS {\"subjects_filter\":\">\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":3,\"offset\":0,\"limit\":100000,\"config\":{\"name\":\"ORDERS\",\"description\":\"Orders\",\"subjects\":[\"orders.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":2592000000000000,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"old\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":false,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.289518981Z\",\"state\":{\"messages\":916,\"bytes\":60120,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.296121822Z\",\"last_seq\":1000,\"last_ts\":\"2026-12-29T09:52:29.299906838Z\",\"num_subjects\":3,\"subjects\":{\"orders.asia\":305,\"orders.eu\":307,\"orders.us\":304},\"num_deleted\":84,\"consumer_count\":1},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.369000281Z\"}"
+    }
+  ],
+  "$JS.API.CONSUMER.LIST.WORK {\"offset\":0}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.consumer_list_response\",\"total\":1,\"offset\":0,\"limit\":256,\"consumers\":[{\"stream_name\":\"WORK\",\"name\":\"worker\",\"created\":\"2026-12-29T09:52:29.354528568Z\",\"config\":{\"durable_name\":\"worker\",\"name\":\"worker\",\"deliver_policy\":\"all\",\"ack_policy\":\"explicit\",\"ack_wait\":600000000000,\"max_deliver\":-1,\"replay_policy\":\"instant\",\"max_waiting\":512,\"max_ack_pending\":1000,\"num_replicas\":0,\"metadata\":{\"_nats.req.level\":\"0\"}},\"delivered\":{\"consumer_seq\":1,\"stream_seq\":1,\"last_active\":\"2026-12-29T09:52:29.354886746Z\"},\"ack_floor\":{\"consumer_seq\":0,\"stream_seq\":0},\"num_ack_pending\":1,\"num_redelivered\":0,\"num_waiting\":0,\"num_pending\":19,\"ts\":\"2026-12-29T09:52:29.369269702Z\"}]}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.KV_config": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"KV_config\",\"description\":\"Settings\",\"subjects\":[\"$KV.config.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":5,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":true,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.355121799Z\",\"state\":{\"messages\":8,\"bytes\":513,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.355702337Z\",\"last_seq\":9,\"last_ts\":\"2026-12-29T09:52:29.355776945Z\",\"num_subjects\":6,\"num_deleted\":1,\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.370561576Z\"}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.KV_config {\"subjects_filter\":\"$KV.config.>\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":6,\"offset\":0,\"limit\":100000,\"config\":{\"name\":\"KV_config\",\"description\":\"Settings\",\"subjects\":[\"$KV.config.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":5,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":true,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.355121799Z\",\"state\":{\"messages\":8,\"bytes\":513,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.355702337Z\",\"last_seq\":9,\"last_ts\":\"2026-12-29T09:52:29.355776945Z\",\"num_subjects\":6,\"subjects\":{\"$KV.config.app.gone\":2,\"$KV.config.app.limit\":1,\"$KV.config.app.name\":2,\"$KV.config.app.purged\":1,\"$KV.config.json\":1,\"$KV.config.odd/key=1_-x\":1},\"num_deleted\":1,\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.36962716Z\"}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config.$KV.config.app.gone": [
+    {
+      "header": "NATS/1.0\r\nKV-Operation: DEL\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.app.gone\r\nNats-Sequence: 5\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355758867Z\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config.$KV.config.app.limit": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.app.limit\r\nNats-Sequence: 3\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355750422Z\r\n\r\n",
+      "body": "10"
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config.$KV.config.app.name": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.app.name\r\nNats-Sequence: 2\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355742505Z\r\n\r\n",
+      "body": "Studio"
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config.$KV.config.app.purged": [
+    {
+      "header": "NATS/1.0\r\nKV-Operation: PURGE\r\nNats-Rollup: sub\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.app.purged\r\nNats-Sequence: 7\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355763135Z\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config.$KV.config.json": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.json\r\nNats-Sequence: 8\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355775013Z\r\n\r\n",
+      "body": "{\"a\":[1,2]}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config.$KV.config.odd/key=1_-x": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.odd/key=1_-x\r\nNats-Sequence: 9\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355776945Z\r\n\r\n",
+      "base64": "AMg="
+    }
+  ],
+  "$JS.API.STREAM.INFO.KV_none": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"KV_none\",\"subjects\":[\"$KV.none.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":5,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":true,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.355457734Z\",\"state\":{\"messages\":0,\"bytes\":0,\"first_seq\":0,\"first_ts\":\"0001-01-01T00:00:00Z\",\"last_seq\":0,\"last_ts\":\"0001-01-01T00:00:00Z\",\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.37014148Z\"}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.KV_none {\"subjects_filter\":\"$KV.none.>\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"KV_none\",\"subjects\":[\"$KV.none.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":5,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":true,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.355457734Z\",\"state\":{\"messages\":0,\"bytes\":0,\"first_seq\":0,\"first_ts\":\"0001-01-01T00:00:00Z\",\"last_seq\":0,\"last_ts\":\"0001-01-01T00:00:00Z\",\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.370301982Z\"}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.KV_config {\"seq\":1,\"batch\":500,\"max_bytes\":1048576,\"next_by_subj\":\"$KV.config.app.gone\"}": [
+    {
+      "header": "NATS/1.0\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.app.gone\r\nNats-Sequence: 4\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355753886Z\r\nNats-Num-Pending: 1\r\nNats-Last-Sequence: 0\r\n\r\n",
+      "body": "x"
+    },
+    {
+      "header": "NATS/1.0\r\nKV-Operation: DEL\r\nNats-Stream: KV_config\r\nNats-Subject: $KV.config.app.gone\r\nNats-Sequence: 5\r\nNats-Time-Stamp: 2026-12-29T09:52:29.355758867Z\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 4\r\n\r\n",
+      "body": ""
+    },
+    {
+      "header": "NATS/1.0 204 EOB\r\nNats-Num-Pending: 0\r\nNats-Last-Sequence: 5\r\n\r\n",
+      "body": ""
+    }
+  ],
+  "$JS.API.STREAM.MSG.GET.KV_config {\"seq\":6,\"next_by_subj\":\"$KV.config.app.gone\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_msg_get_response\",\"error\":{\"code\":404,\"err_code\":10037,\"description\":\"no message found\"}}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.OBJ_files": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":0,\"offset\":0,\"limit\":0,\"config\":{\"name\":\"OBJ_files\",\"subjects\":[\"$O.files.C.\\u003e\",\"$O.files.M.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.355878266Z\",\"state\":{\"messages\":5,\"bytes\":1002,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.356176921Z\",\"last_seq\":5,\"last_ts\":\"2026-12-29T09:52:29.356241982Z\",\"num_subjects\":5,\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.371096245Z\"}"
+    }
+  ],
+  "$JS.API.STREAM.INFO.OBJ_files {\"subjects_filter\":\"$O.files.M.>\"}": [
+    {
+      "body": "{\"type\":\"io.nats.jetstream.api.v1.stream_info_response\",\"total\":4,\"offset\":0,\"limit\":100000,\"config\":{\"name\":\"OBJ_files\",\"subjects\":[\"$O.files.C.\\u003e\",\"$O.files.M.\\u003e\"],\"retention\":\"limits\",\"max_consumers\":-1,\"max_msgs\":-1,\"max_bytes\":-1,\"max_age\":0,\"max_msgs_per_subject\":-1,\"max_msg_size\":-1,\"discard\":\"new\",\"storage\":\"file\",\"num_replicas\":1,\"duplicate_window\":120000000000,\"compression\":\"none\",\"allow_direct\":true,\"mirror_direct\":false,\"sealed\":false,\"deny_delete\":false,\"deny_purge\":false,\"allow_rollup_hdrs\":true,\"consumer_limits\":{},\"allow_msg_ttl\":false,\"metadata\":{\"_nats.level\":\"4\",\"_nats.req.level\":\"0\",\"_nats.ver\":\"2.14.11\"}},\"created\":\"2026-12-29T09:52:29.355878266Z\",\"state\":{\"messages\":5,\"bytes\":1002,\"first_seq\":1,\"first_ts\":\"2026-12-29T09:52:29.356176921Z\",\"last_seq\":5,\"last_ts\":\"2026-12-29T09:52:29.356241982Z\",\"num_subjects\":5,\"subjects\":{\"$O.files.M.YWxpYXM=\":1,\"$O.files.M.Z29uZS50eHQ=\":1,\"$O.files.M.Zm9sZGVyL2dyw7bDn2UgMS5iaW4=\":1,\"$O.files.M.cmVhZG1lLnR4dA==\":1},\"consumer_count\":0},\"cluster\":{\"leader\":\"main\"},\"ts\":\"2026-12-29T09:52:29.371201957Z\"}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.OBJ_files.$O.files.M.YWxpYXM=": [
+    {
+      "header": "NATS/1.0\r\nNats-Rollup: sub\r\nNats-Stream: OBJ_files\r\nNats-Subject: $O.files.M.YWxpYXM=\r\nNats-Sequence: 5\r\nNats-Time-Stamp: 2026-12-29T09:52:29.356241982Z\r\n\r\n",
+      "body": "{\"name\":\"alias\",\"bucket\":\"files\",\"nuid\":\"n\",\"mtime\":\"0001-01-01T00:00:00Z\",\"size\":0,\"chunks\":0,\"options\":{\"link\":{\"bucket\":\"files\",\"name\":\"readme.txt\"}}}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.OBJ_files.$O.files.M.Z29uZS50eHQ=": [
+    {
+      "header": "NATS/1.0\r\nNats-Rollup: sub\r\nNats-Stream: OBJ_files\r\nNats-Subject: $O.files.M.Z29uZS50eHQ=\r\nNats-Sequence: 4\r\nNats-Time-Stamp: 2026-12-29T09:52:29.356238138Z\r\n\r\n",
+      "body": "{\"name\":\"gone.txt\",\"bucket\":\"files\",\"nuid\":\"n\",\"mtime\":\"0001-01-01T00:00:00Z\",\"size\":0,\"chunks\":0,\"deleted\":true}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.OBJ_files.$O.files.M.Zm9sZGVyL2dyw7bDn2UgMS5iaW4=": [
+    {
+      "header": "NATS/1.0\r\nNats-Rollup: sub\r\nNats-Stream: OBJ_files\r\nNats-Subject: $O.files.M.Zm9sZGVyL2dyw7bDn2UgMS5iaW4=\r\nNats-Sequence: 3\r\nNats-Time-Stamp: 2026-12-29T09:52:29.356220316Z\r\n\r\n",
+      "body": "{\"name\":\"folder/größe 1.bin\",\"bucket\":\"files\",\"nuid\":\"n\",\"mtime\":\"0001-01-01T00:00:00Z\",\"size\":300000,\"chunks\":3,\"description\":\"A file\",\"metadata\":{\"by\":\"me\"}}"
+    }
+  ],
+  "$JS.API.DIRECT.GET.OBJ_files.$O.files.M.cmVhZG1lLnR4dA==": [
+    {
+      "header": "NATS/1.0\r\nNats-Rollup: sub\r\nNats-Stream: OBJ_files\r\nNats-Subject: $O.files.M.cmVhZG1lLnR4dA==\r\nNats-Sequence: 2\r\nNats-Time-Stamp: 2026-12-29T09:52:29.35621595Z\r\n\r\n",
+      "body": "{\"name\":\"readme.txt\",\"bucket\":\"files\",\"nuid\":\"n\",\"mtime\":\"0001-01-01T00:00:00Z\",\"size\":5,\"chunks\":1,\"digest\":\"SHA-256=LPJNul-wow4m6DsqxbninhsWHlwfp0JecwQzYpOLmCQ=\"}"
+    }
+  ]
+}
