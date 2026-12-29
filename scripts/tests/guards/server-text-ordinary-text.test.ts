@@ -55,6 +55,8 @@ const MIN_CORPUS_TEXTS: Readonly<Record<string, number>> = {
   qdrant: 6_000,
   // Measured on 2026-12-29.
   questdb: 570,
+  // Measured on 2026-12-29.
+  redshift: 1_280,
   s3: 145_000,
   // Measured on 2026-12-28.
   saphana: 440,
@@ -106,6 +108,7 @@ const READABLE_TOO_FEW: Readonly<Record<string, string>> = {
   bigquery: "its captures hold one text with a JSON escape or a dropped control character, measured on 2026-12-12",
   dynamodb: "its captures hold eight texts with a JSON escape, measured on 2026-12-28",
   hive: "its captures hold 12 texts with a JSON escape or a dropped control character, measured on 2026-12-28",
+  redshift: "its fixtures hold four texts with a JSON escape, measured on 2026-12-29",
   saphana: "its captures hold eight texts with a dropped control character or a JSON escape, measured on 2026-12-28",
   tdengine: "its captures hold two texts with a JSON escape, measured on 2026-12-29",
   thethingsstack: "its captures hold one text with a JSON escape, measured on 2026-12-28",
