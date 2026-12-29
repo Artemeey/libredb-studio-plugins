@@ -389,6 +389,16 @@
         "esbuild": "0.28.2",
       },
     },
+    "providers/nats": {
+      "name": "@libredb/provider-nats",
+      "version": "0.0.0",
+      "dependencies": {
+        "@libredb/provider-sdk": "workspace:*",
+      },
+      "devDependencies": {
+        "esbuild": "0.28.2",
+      },
+    },
     "providers/neo4j": {
       "name": "@libredb/provider-neo4j",
       "version": "0.2.1",
@@ -929,6 +939,8 @@
     "@libredb/provider-mtconnect": ["@libredb/provider-mtconnect@workspace:providers/mtconnect"],
 
     "@libredb/provider-mysql": ["@libredb/provider-mysql@workspace:providers/mysql"],
+
+    "@libredb/provider-nats": ["@libredb/provider-nats@workspace:providers/nats"],
 
     "@libredb/provider-neo4j": ["@libredb/provider-neo4j@workspace:providers/neo4j"],
 

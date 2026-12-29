@@ -68,6 +68,7 @@ The provider packages, as `scripts/tests/repository-files.test.ts` holds this li
 - [`@libredb/provider-mssql`](providers/mssql/)
 - [`@libredb/provider-mtconnect`](providers/mtconnect/)
 - [`@libredb/provider-mysql`](providers/mysql/)
+- [`@libredb/provider-nats`](providers/nats/)
 - [`@libredb/provider-neo4j`](providers/neo4j/)
 - [`@libredb/provider-netconf`](providers/netconf/)
 - [`@libredb/provider-opcua`](providers/opcua/)

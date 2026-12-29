@@ -54,6 +54,8 @@ const MIN_CORPUS_TEXTS: Readonly<Record<string, number>> = {
   // Measured on 2026-12-29.
   meilisearch: 240,
   milvus: 8_400,
+  // Measured on 2026-12-29.
+  nats: 600,
   qdrant: 6_000,
   // Measured on 2026-12-29.
   questdb: 570,
@@ -93,6 +95,8 @@ const MIN_READABLE_TEXTS: Readonly<Record<string, number>> = {
   // Measured on 2026-12-29.
   meilisearch: 84,
   milvus: 88,
+  // Measured on 2026-12-29.
+  nats: 310,
   qdrant: 650,
   // Measured on 2026-12-29.
   questdb: 160,
