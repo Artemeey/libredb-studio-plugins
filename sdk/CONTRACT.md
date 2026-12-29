@@ -147,6 +147,14 @@ A package that learns only while it reads a row that it is that large says so th
 Such a batch is not the last, and it may hold no row, but not twice in a row.
 Only a pull whose limit states `readsNextRowBytes` is answered a size, which `readerSource` holds to, so a package that announces its rows runs in a host that does not read one.
 
+A document or a list takes many times the size of its text once it is a value, and how many goes by its items.
+So a package makes the values of a row only as it answers that row, and keeps none of them once it has: rows that wait do so as the server sent them, and `RowQueue.read` answers no more of them than the bytes it is given.
+Where the documents and lists of a row take `BATCH_MAX_BYTES` or more together and have more than `ROW_MAX_PARTS` items, the row shows them as the text the server wrote (`staysText`).
+Its reader names their places (`RowReader.textPlaces`), and the end of the source then says in which columns a row that was answered has such a text; a result that `execute` answered whole says it with its warnings (`staysTextWarning`).
+`jsonListReader` reads the lists and objects of a row that way, and names their places too.
+A package whose server sends such a value in another form than text writes the text itself, a piece at a time with `textInPieces`, as `JSON.stringify` would write the value.
+An object whose keys come from the database, a map or a document, is made with `compactRecord` (`@libredb/provider-sdk/values`): made key by key, `{"1000":1}` takes 12 KB on Node.js, and 200 bytes as `JSON.parse` makes it.
+
 Of documents, one read later may have a member that none before it had.
 A source that states `sparseRows` adds a column for it with the batch that has the first such row, in `newColumns`: columns that come after all those the result had so far, each under a name none of them has.
 The rows of that batch and of every later one have a cell for each of them, and the rows before lack them.
