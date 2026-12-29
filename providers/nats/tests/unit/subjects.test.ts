@@ -66,7 +66,7 @@ describe("the closed table", () => {
     expect(writeRequest(API, { name: "lastOf", stream: "$&", subject: "$&.$1" }).subject).toBe(
       "$JS.API.DIRECT.GET.$&.$&.$1",
     );
-    expect(writeRequest(API, { name: "lastOf", stream: "<subject>".replace(">", ""), subject: "a" }).subject).toBe(
+    expect(writeRequest(API, { name: "lastOf", stream: "<subject", subject: "a" }).subject).toBe(
       "$JS.API.DIRECT.GET.<subject.a",
     );
   });
