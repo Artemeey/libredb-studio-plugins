@@ -69,6 +69,8 @@ const MIN_CORPUS_TEXTS: Readonly<Record<string, number>> = {
   // Measured on 2026-12-28.
   solr: 220,
   // Measured on 2026-12-29.
+  surrealdb: 1_380,
+  // Measured on 2026-12-29.
   tdengine: 415,
   thethingsstack: 500,
   weaviate: 2_300,
@@ -105,6 +107,8 @@ const MIN_READABLE_TEXTS: Readonly<Record<string, number>> = {
   // Measured on 2026-12-28.
   solr: 96,
   spark: 240,
+  // Measured on 2026-12-29.
+  surrealdb: 230,
   weaviate: 300,
 };
 
