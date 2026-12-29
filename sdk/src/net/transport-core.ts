@@ -122,6 +122,27 @@ export interface Exchange<T> {
   settled(): boolean;
 }
 
+/** Marks the failure of a request that its signal stopped before anything of it left this process. */
+const NEVER_SENT = Symbol("neverSent");
+
+/**
+ * `failure`, marked as that of a request that never left. The mark is not enumerable, so that no log shows it. An error
+ * the package froze takes none, and its request counts as one that may have been sent.
+ */
+function asNeverSent(failure: Error): Error {
+  return Object.isExtensible(failure) ? Object.defineProperty(failure, NEVER_SENT, { value: true }) : failure;
+}
+
+/**
+ * Whether `error` is the failure of a request that its signal stopped before anything of it left this process: it was
+ * not asked for yet, or waited for one of the transport's sockets, for its lookup, its connect or its TLS handshake.
+ * Its server has then not begun what the request asks for. False for every other value and wherever it is not known, as
+ * for a request whose socket was ready and one that failed by itself: such a request may have been sent.
+ */
+export function neverSent(error: unknown): boolean {
+  return error instanceof Error && NEVER_SENT in error;
+}
+
 /** What stops a request beside close(): `signal` at any time, and `signalUntilSent` only while it waits for a slot. */
 export interface RequestSignals {
   readonly signal: AbortSignal;
@@ -299,8 +320,17 @@ export function transportCore(settings: CoreSettings): TransportCore {
       };
       const failWith = (error: unknown): void =>
         fail(failureFrom(failures, error, signal, stopped, tls !== null, responded, refused), true);
-      const onAbort = (): void => fail(stopped());
-      const onAbortUnsent = (): void => fail(abortFailure(failures, signalUntilSent!));
+      // Both runtimes set `secureConnecting` from the start of a TLS connection until its handshake is done, and write a
+      // request only then (measured on Bun 1.5.0 and Node 24.24.0).
+      const isUnsent = (): boolean => {
+        const socket = outgoing?.socket as (Socket & { readonly secureConnecting?: boolean }) | null | undefined;
+        return (
+          incoming === undefined &&
+          (socket === null || socket === undefined || socket.connecting || socket.secureConnecting === true)
+        );
+      };
+      const onAbort = (): void => fail(isUnsent() ? asNeverSent(stopped()) : stopped());
+      const onAbortUnsent = (): void => fail(asNeverSent(abortFailure(failures, signalUntilSent!)));
       const pending: Exchange<T> = {
         sent: (request, closes) => {
           outgoing = request;
@@ -447,8 +477,8 @@ export function admit(
   const { failures } = core;
   if (core.isClosed()) throw failures.failure("aborted", CLOSED);
   // An already-aborted signal never fires "abort" again, and node:http would send the request regardless.
-  if (signal.aborted) throw abortFailure(failures, signal);
-  if (signalUntilSent?.aborted) throw abortFailure(failures, signalUntilSent);
+  if (signal.aborted) throw asNeverSent(abortFailure(failures, signal));
+  if (signalUntilSent?.aborted) throw asNeverSent(abortFailure(failures, signalUntilSent));
 }
 
 /**
@@ -510,7 +540,10 @@ export function dispatch<T>(
       socket.destroy();
       pending.fail(failures.failure("network", SWITCHED_PROTOCOLS));
     });
-    outgoing.end(body);
+    // The lookup is called as the request is made, before the exchange holds it: one that cancelled this request or
+    // closed the transport has settled it already, and nothing is sent.
+    if (pending.settled()) outgoing.destroy();
+    else outgoing.end(body);
   } catch (error) {
     // node:http refuses some requests by throwing before anything is sent: a header value with a line feed.
     pending.failWith(error);
