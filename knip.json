@@ -305,6 +305,7 @@
     "providers/postgres": {
       "entry": [
         "tests/**/*.test.ts",
+        "tests/helpers/waiting-reads.ts",
         "tests/live/*.ts"
       ]
     },
