@@ -222,6 +222,7 @@
     "providers/mongodb": {
       "entry": [
         "tests/**/*.test.ts",
+        "tests/helpers/large-distinct.ts",
         "tests/fixtures/docker/mongodb-init/*.js"
       ],
       "ignoreDependencies": [
