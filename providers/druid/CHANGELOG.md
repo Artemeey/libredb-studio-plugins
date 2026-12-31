@@ -1,5 +1,62 @@
 # @libredb/provider-druid
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies [dd6864b]
+- Updated dependencies [e2b494f]
+  - @libredb/provider-sdk@0.21.0
+
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies [94ee59c]
+  - @libredb/provider-sdk@0.20.0
+
+## 0.2.2
+
+### Patch Changes
+
+- 8da2d0c: Where a statement asks Druid for arrays with their items (`SET sqlStringifyArrays = false`), a row whose arrays take 1 MiB or more together and have more than 250,000 items shows them as the server's own text, and the result says in which columns: read, they could take many times the size of that text.
+  A statement that is cancelled while it still waits for a connection is over at once, and so is a session that closes with such statements.
+  A connection that is lost before Druid answered is told at once, and no longer after five seconds.
+  A statement whose connection fell silent is ended on the server.
+- Updated dependencies [59c3a99]
+- Updated dependencies [e34d64a]
+  - @libredb/provider-sdk@0.19.0
+
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [1534873]
+  - @libredb/provider-sdk@0.18.0
+
+## 0.2.0
+
+### Minor Changes
+
+- acdc9b4: A large result of Druid is read as Studio asks for its rows.
+  
+  - The first rows of a large result come at once, and the rest is read from the server only as far as the page needs it.
+  - Once the page is full, a statement that only reads is ended on the server. The row count of the whole result is then not known. A session that closes ends such statements too, and sends none that still waits for a connection. Every statement that is not known to only read, one that begins with `SET` among them, is still read to its end.
+  - Studio is told of a large row before it is read, and makes room for it first. A row of more than 32 MiB is refused with what to select instead. The refusal of an answer of more than 256 MiB is gone.
+  - One of Studio's own reads, such as the object tree or a panel, is refused past 32 MiB.
+  - A result that ends early after its rows waited long to be read says that the wait may be why.
+  - Results that wait to be read no longer stand in the way of the tree, the panels and a cancel.
+
+### Patch Changes
+
+- Updated dependencies [e428a40]
+- Updated dependencies [5eb24b3]
+- Updated dependencies [e428a40]
+- Updated dependencies [8dad218]
+- Updated dependencies [e428a40]
+- Updated dependencies [ec8e095]
+  - @libredb/provider-sdk@0.17.0
+
 ## 0.1.17
 
 ### Patch Changes

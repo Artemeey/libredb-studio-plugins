@@ -34,7 +34,9 @@ export const GRPC_SEAM_HOLDINGS: Readonly<Record<string, GrpcSeamHolding>> = {
   gnmi: { held: [/^providers\/gnmi\//], providerDirectory: "providers/gnmi/src" },
   milvus: { held: [/^providers\/milvus\//], providerDirectory: "providers/milvus/src" },
   oxia: { held: [/^providers\/oxia\//], providerDirectory: "providers/oxia/src" },
+  spanner: { held: [/^providers\/spanner\//], providerDirectory: "providers/spanner/src" },
   spark: { held: [/^providers\/spark\//], providerDirectory: "providers/spark/src" },
+  surrealdb: { held: [/^providers\/surrealdb\//], providerDirectory: "providers/surrealdb/src" },
 };
 
 /** Whether a repository path is held by a row's own guard: any row's `held` pattern matches it. */

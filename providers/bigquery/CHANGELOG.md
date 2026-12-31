@@ -1,5 +1,64 @@
 # @libredb/provider-bigquery
 
+## 0.1.22
+
+### Patch Changes
+
+- 8c86aaf: A statement's rows are read from BigQuery page by page as Studio asks for them, where every page was read before the first row was shown.
+  The first rows of a large result come as soon as its first page did, a result is no longer cut at 100,000 rows without a word, and its row count is the one BigQuery states.
+  
+  Several large results that wait take the memory of one page each and hold no connection.
+  A page of more than 12 MiB, as one with a large row, is transferred again for that.
+  One row of more than 32 MiB, or with more than 1,000,000 values, arrays and records in it, is refused with what to select instead.
+  
+  An answer to a statement that is no JSON object, or a result that ends before every row BigQuery counted came, is told as a failure, where it was shown as an empty or a shorter result.
+- Updated dependencies [dd6864b]
+- Updated dependencies [e2b494f]
+  - @libredb/provider-sdk@0.21.0
+
+## 0.1.21
+
+### Patch Changes
+
+- Updated dependencies [94ee59c]
+  - @libredb/provider-sdk@0.20.0
+
+## 0.1.20
+
+### Patch Changes
+
+- e58c9b4: Each of the rows and structs of a result with a member whose name is a number, such as `2024`, takes a fraction of the memory it took: a small one of them took 12 KB, and takes 350 bytes.
+
+## 0.1.19
+
+### Patch Changes
+
+- Updated dependencies [59c3a99]
+- Updated dependencies [e34d64a]
+  - @libredb/provider-sdk@0.19.0
+
+## 0.1.18
+
+### Patch Changes
+
+- Updated dependencies [1534873]
+  - @libredb/provider-sdk@0.18.0
+
+## 0.1.17
+
+### Patch Changes
+
+- a80f566: An error message of BigQuery that holds the connection's credential is withheld, and at most 2,000 characters of one are shown.
+  A message of the server longer than 65,536 characters is not shown; a sentence that says so stands in its place.
+  A service account's private key is found with or without the line feed at its end.
+- Updated dependencies [e428a40]
+- Updated dependencies [5eb24b3]
+- Updated dependencies [e428a40]
+- Updated dependencies [8dad218]
+- Updated dependencies [e428a40]
+- Updated dependencies [ec8e095]
+  - @libredb/provider-sdk@0.17.0
+
 ## 0.1.16
 
 ### Patch Changes

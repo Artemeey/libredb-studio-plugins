@@ -1,0 +1,608 @@
+{
+  "contract": "0.1",
+  "runtime": {
+    "entry": "dist/index.mjs"
+  },
+  "calls": {
+    "console": {
+      "execute": {
+        "honours": [
+          "offset"
+        ]
+      },
+      "cancel": "offered",
+      "endScope": "not-offered",
+      "transaction": "not-offered"
+    },
+    "objects": {
+      "tree": "offered",
+      "source": "offered",
+      "keyScan": "not-offered"
+    },
+    "maintenance": {
+      "run": "not-offered",
+      "preview": "not-offered"
+    },
+    "monitoring": {
+      "panel": "offered",
+      "poolStats": "not-offered"
+    },
+    "testConnection": {
+      "check": "offered"
+    }
+  },
+  "engines": [
+    {
+      "id": "nats",
+      "displayName": "NATS",
+      "location": "external",
+      "connection": {
+        "fields": [
+          "host",
+          "port",
+          "user",
+          "password",
+          "privateKey",
+          "allowInsecureAuth",
+          "jetstreamDomain",
+          "inboxPrefix",
+          "tlsHandshake"
+        ],
+        "declaredFields": [
+          {
+            "name": "jetstreamDomain",
+            "class": "identity",
+            "cacheKey": true,
+            "fingerprint": false,
+            "agentIdentity": true,
+            "dialog": {
+              "control": {
+                "kind": "text",
+                "typing": "unchecked",
+                "monospace": true
+              },
+              "save": "trimmed",
+              "advanced": true
+            }
+          },
+          {
+            "name": "inboxPrefix",
+            "class": "public",
+            "cacheKey": true,
+            "fingerprint": false,
+            "agentIdentity": false,
+            "dialog": {
+              "control": {
+                "kind": "text",
+                "typing": "unchecked",
+                "monospace": true
+              },
+              "save": "trimmed",
+              "advanced": true
+            }
+          },
+          {
+            "name": "tlsHandshake",
+            "class": "identity",
+            "cacheKey": true,
+            "fingerprint": false,
+            "agentIdentity": false,
+            "dialog": {
+              "control": {
+                "kind": "select",
+                "offerNone": false
+              },
+              "save": "trimmed",
+              "icon": "shield"
+            }
+          }
+        ],
+        "defaults": {
+          "port": 4222
+        },
+        "refused": [
+          {
+            "field": "database",
+            "refusal": "NATS connections take no Database: name the stream or the bucket in the request. Clear the field. Nothing was sent."
+          },
+          {
+            "field": "namespaces",
+            "refusal": "NATS connections take no Namespaces: the streams come from the account of the user. Clear the field. Nothing was sent."
+          },
+          {
+            "field": "tlsServerName",
+            "refusal": "NATS connections take no TLS server name: the certificate is checked against Host. Clear the field. Nothing was sent."
+          }
+        ],
+        "tls": {
+          "modes": [
+            "disable",
+            "require",
+            "verify-system",
+            "verify-ca",
+            "verify-full"
+          ]
+        },
+        "sshTunnel": {
+          "offered": true
+        },
+        "hostPathFields": [],
+        "opensLocalFile": false,
+        "agentCredential": {
+          "supersededBy": []
+        },
+        "dialog": {
+          "labels": [
+            {
+              "field": "host",
+              "text": "Host"
+            },
+            {
+              "field": "user",
+              "text": "User"
+            },
+            {
+              "field": "password",
+              "text": "Password or token"
+            },
+            {
+              "field": "privateKey",
+              "text": "Credentials file or NKEY seed"
+            },
+            {
+              "field": "allowInsecureAuth",
+              "text": "Sign in without TLS"
+            },
+            {
+              "field": "jetstreamDomain",
+              "text": "JetStream domain"
+            },
+            {
+              "field": "inboxPrefix",
+              "text": "Inbox prefix"
+            },
+            {
+              "field": "tlsHandshake",
+              "text": "TLS handshake"
+            }
+          ],
+          "hints": [
+            {
+              "field": "host",
+              "text": "The address of one NATS server. Studio stays with this server and does not follow the other addresses a cluster names. If Studio runs in a container, localhost is that container."
+            },
+            {
+              "field": "port",
+              "text": "4222 unless configured otherwise. The monitoring port 8222 and the WebSocket port do not work here."
+            },
+            {
+              "field": "password",
+              "text": "The user's password, or the token where User is empty."
+            },
+            {
+              "field": "privateKey",
+              "text": "Paste the contents of the .creds file, or the seed that starts with SU. Studio reads no file. Leave User and Password empty then."
+            },
+            {
+              "field": "allowInsecureAuth",
+              "text": "Sends the password or token in clear text, where anyone on the path can read it. Prefer an SSL mode or an SSH tunnel."
+            },
+            {
+              "field": "jetstreamDomain",
+              "text": "Only for a leaf node or a domain of its own. Leave empty for the server's own JetStream."
+            },
+            {
+              "field": "inboxPrefix",
+              "text": "Only where the user may not subscribe to _INBOX.>. Ask the administrator for the prefix this user has, for example _INBOX_studio."
+            },
+            {
+              "field": "tlsHandshake",
+              "text": "First only where the server is configured with handshake_first."
+            }
+          ],
+          "placeholders": [
+            {
+              "field": "inboxPrefix",
+              "text": "_INBOX"
+            }
+          ],
+          "options": [
+            {
+              "field": "tlsHandshake",
+              "choices": [
+                {
+                  "value": "after-greeting",
+                  "label": "After the greeting"
+                },
+                {
+                  "value": "first",
+                  "label": "First"
+                }
+              ]
+            }
+          ]
+        },
+        "fieldRules": [
+          {
+            "field": "jetstreamDomain",
+            "format": {
+              "pattern": {
+                "source": "^[A-Za-z0-9_-]{1,64}$",
+                "flags": ""
+              },
+              "sentence": "JetStream domain takes 1 to 64 letters, digits, - and _. Nothing was sent."
+            }
+          },
+          {
+            "field": "inboxPrefix",
+            "format": {
+              "pattern": {
+                "source": "^(?=.{1,128}$)[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+){0,3}$",
+                "flags": ""
+              },
+              "sentence": "Inbox prefix takes one to four parts of letters, digits, - and _ joined by dots, at most 128 characters. Nothing was sent."
+            }
+          }
+        ]
+      },
+      "facets": {
+        "monitoring": {
+          "overview": "offered",
+          "performance": "not-offered",
+          "slowQueries": "not-offered",
+          "activeSessions": "not-offered",
+          "tables": "offered",
+          "indexes": "not-offered",
+          "storage": "not-offered"
+        },
+        "agentReadings": [
+          "health"
+        ]
+      },
+      "statementLanguageData": {
+        "name": "natsread",
+        "confirmation": {
+          "operations": [],
+          "reader": "names-no-operation",
+          "decidesAlone": true,
+          "maxTextBytes": null
+        },
+        "agent": null
+      },
+      "editor": {
+        "commitKeyword": "COMMIT",
+        "consentDeadline": null,
+        "fenceAliases": [
+          "natsread"
+        ],
+        "dialect": {
+          "name": "nats",
+          "withholdsSqlExport": true,
+          "requestFunctions": {
+            "table": "natsTableRequest",
+            "select": "natsSelectRequest",
+            "rowAction": "natsRowActionRequest"
+          }
+        },
+        "language": {
+          "queryLanguage": "json",
+          "monacoId": "json",
+          "accent": "border-hue-cyan/40"
+        }
+      },
+      "sqlText": {
+        "readsSqlText": false,
+        "grammar": {
+          "hash": "comment-unless-operator",
+          "bracket": "quoted-identifier",
+          "blockComment": "flat",
+          "alternateQuoting": false,
+          "doubleSlashComment": false,
+          "backslashAlwaysEscapes": false,
+          "tripleQuotedStrings": false,
+          "backtickBackslashEscapes": false,
+          "dollarTags": true,
+          "doubleQuoteBackslashEscapes": null,
+          "singleQuoteBackslashEscapes": null,
+          "rawStrings": false,
+          "hintsAreCode": false,
+          "lineCommentBackslashContinues": false,
+          "lineCommentEndsAtCarriageReturn": false,
+          "script": {
+            "blocks": "none",
+            "separatorLine": null,
+            "unit": "statement",
+            "terminatedStatements": []
+          },
+          "trailingLimitClauses": [],
+          "nonNumericRowBounds": [],
+          "formatterLanguage": "postgresql",
+          "confirmConfigKeys": null,
+          "explainExecutesWithAnalyze": false
+        },
+        "redaction": {
+          "kind": "none"
+        },
+        "updateTarget": {
+          "dashCommentNeedsSeparator": false
+        },
+        "completion": {
+          "formatSegment": null
+        }
+      },
+      "sqlWriting": "standard",
+      "migrationDdl": {
+        "tableDdl": "refused",
+        "refusal": "-- NATS: Cannot generate table DDL. A stream has subjects and settings, and no columns."
+      },
+      "policy": {
+        "writeReach": "none",
+        "readsFileAccessPosture": false,
+        "readRootsRequired": false,
+        "agentCredentialForm": "pair"
+      },
+      "mcp": {
+        "metadataReadChangesState": false,
+        "agentCredentialRequired": false
+      },
+      "safeguards": {
+        "writePaths": {
+          "editor": {
+            "reach": "absent",
+            "proof": {
+              "module": "src/subjects.ts",
+              "symbol": "NATS_READ_SUBJECTS"
+            }
+          },
+          "objectEdit": {
+            "reach": "absent"
+          },
+          "maintenance": {
+            "reach": "absent"
+          },
+          "transaction": {
+            "reach": "absent"
+          }
+        },
+        "metadataOnly": null
+      },
+      "objects": {
+        "containerLevels": [],
+        "containerPathShapes": "exact",
+        "containerNameSpelling": null,
+        "objectKinds": [
+          {
+            "id": "stream",
+            "role": "relation",
+            "label": "Stream",
+            "labelPlural": "Streams",
+            "sourceLanguage": "json",
+            "hasColumns": true,
+            "enumeratedBy": null,
+            "countIsListing": true,
+            "machineNames": null
+          },
+          {
+            "id": "bucket",
+            "role": "relation",
+            "label": "Key-Value Bucket",
+            "labelPlural": "Key-Value Buckets",
+            "sourceLanguage": "json",
+            "hasColumns": true,
+            "enumeratedBy": null,
+            "countIsListing": true,
+            "machineNames": null
+          },
+          {
+            "id": "object_store",
+            "role": "relation",
+            "label": "Object Store",
+            "labelPlural": "Object Stores",
+            "sourceLanguage": "json",
+            "hasColumns": true,
+            "enumeratedBy": null,
+            "countIsListing": true,
+            "machineNames": null
+          }
+        ],
+        "rowActions": [
+          {
+            "id": "subjects",
+            "label": "List Subjects",
+            "kinds": [
+              "stream"
+            ]
+          },
+          {
+            "id": "consumers",
+            "label": "List Consumers",
+            "kinds": [
+              "stream"
+            ]
+          }
+        ],
+        "containersNameKinds": false,
+        "tablesAreDerivedGroupings": false,
+        "agentWalkScope": null,
+        "schemaDiffScope": null,
+        "declaresForeignKeys": false
+      },
+      "grants": {
+        "grants": {
+          "writeReach": "none",
+          "readsFileAccessPosture": false,
+          "deniedFileAccessRefusal": null,
+          "readRootsRequired": false,
+          "agentCredentialForm": null,
+          "metadataReadChangesState": false,
+          "agentCredentialRequired": false,
+          "opensLocalFile": false,
+          "serverLevelWithoutDatabase": false,
+          "sshTunnel": null,
+          "agentReadings": [
+            "health"
+          ],
+          "ownWords": "scrubbed",
+          "redaction": {
+            "kind": "none"
+          },
+          "readsSqlText": false,
+          "decidesAlone": true,
+          "grammarSha256": "77c2870f3b951b5d2136f8eb6b6bfbb2718c42365932bf51832097355cc9d910",
+          "languageSha256": "1c322545a5300941a6f19be0647bc6c169a043dc938f867c08822f5cdc1976a1",
+          "connectionFieldClasses": [
+            {
+              "field": "jetstreamDomain",
+              "class": "identity"
+            },
+            {
+              "field": "inboxPrefix",
+              "class": "public"
+            },
+            {
+              "field": "tlsHandshake",
+              "class": "identity"
+            }
+          ]
+        },
+        "reasons": {
+          "writeReach": "Structural rather than a mode: the client publishes only to the seven subjects of a closed table (src/subjects.ts), each a read of the JetStream API, and takes a request by its name there. It creates no consumer and acknowledges nothing.",
+          "exposable": "Closed: a row is a stored message or a value with every byte it holds, and no projection of them for a machine has been reviewed.",
+          "statementRead": "Closed for the reason exposable is.",
+          "agentExecution": "Closed: a row is a stored message or a value with every byte it holds, and no projection of them for a machine has been reviewed.",
+          "agentReadings": "Health holds the round trip and the server's version, and no name.",
+          "agentCredential": "Null although the granted agent credential form is the pair: agent mode is closed for this engine, so no second sign-in is asked for.",
+          "connectionFieldClasses": "The domain chooses another JetStream and the handshake another way to dial, so both are bound into every sealed value; the inbox prefix is a subject. None is a credential.",
+          "readsSqlText": "A read request is one JSON object that names what to read, so no span of it is SQL.",
+          "decidesAlone": "Every form of the read request is a read: the package's reader takes six reads and nothing else (src/request.ts).",
+          "languageSha256": "NATS: the provider's closed table of seven subjects, every one a read of the JetStream API (src/subjects.ts), sent by a client that takes a request by its name there (src/client.ts). Agent mode and MCP are closed, so no agent reader is stated."
+        }
+      },
+      "presentation": {
+        "labels": {
+          "entityName": "Stream",
+          "entityNamePlural": "Streams",
+          "rowName": "Message",
+          "rowNamePlural": "Messages",
+          "selectAction": "Read Latest 50",
+          "generateAction": "Generate Request",
+          "analyzeAction": "Statistics",
+          "vacuumAction": "Maintenance",
+          "searchPlaceholder": "Search streams and buckets...",
+          "analyzeGlobalLabel": "Statistics",
+          "analyzeGlobalTitle": "Not available",
+          "analyzeGlobalDesc": "NATS keeps its own counts.",
+          "vacuumGlobalLabel": "Maintenance",
+          "vacuumGlobalTitle": "Not available",
+          "vacuumGlobalDesc": "NATS applies a stream's limits itself."
+        },
+        "icon": {
+          "shapes": [
+            {
+              "rect": {
+                "x": 2.5,
+                "y": 5,
+                "width": 4,
+                "height": 4,
+                "rx": 1
+              }
+            },
+            {
+              "rect": {
+                "x": 10,
+                "y": 5,
+                "width": 4,
+                "height": 4,
+                "rx": 1
+              }
+            },
+            {
+              "rect": {
+                "x": 17.5,
+                "y": 5,
+                "width": 4,
+                "height": 4,
+                "rx": 1
+              }
+            },
+            {
+              "rect": {
+                "x": 2.5,
+                "y": 15,
+                "width": 4,
+                "height": 4,
+                "rx": 1
+              }
+            },
+            {
+              "rect": {
+                "x": 10,
+                "y": 15,
+                "width": 4,
+                "height": 4,
+                "rx": 1
+              }
+            },
+            {
+              "rect": {
+                "x": 17.5,
+                "y": 15,
+                "width": 4,
+                "height": 4,
+                "rx": 1
+              }
+            },
+            {
+              "path": {
+                "d": "M4.5 12h15"
+              }
+            },
+            {
+              "path": {
+                "d": "M12 9v6"
+              }
+            }
+          ]
+        },
+        "color": "hue-teal"
+      }
+    }
+  ],
+  "compatibility": [
+    {
+      "engine": "nats",
+      "product": "NATS",
+      "versions": {
+        "kind": "list",
+        "list": [
+          "2.11.17",
+          "2.14.11",
+          "2.15.4"
+        ]
+      },
+      "tested": [
+        {
+          "version": "2.11.17",
+          "image": {
+            "repository": "nats",
+            "digest": "sha256:e4bf19f15fd3218814a4e3c9e0064e1334bd8aa20d5984b9f1a0afd084f8cc00"
+          }
+        },
+        {
+          "version": "2.14.11",
+          "image": {
+            "repository": "nats",
+            "digest": "sha256:072b45f71237871f0e79137aadfcf3bec7b43dec8419f8aa3318f54f9b78c055"
+          }
+        },
+        {
+          "version": "2.15.4",
+          "image": {
+            "repository": "nats",
+            "digest": "sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523"
+          }
+        }
+      ]
+    }
+  ]
+}

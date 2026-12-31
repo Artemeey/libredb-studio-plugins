@@ -1,5 +1,57 @@
 # @libredb/provider-dynamodb
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [dd6864b]
+- Updated dependencies [e2b494f]
+  - @libredb/provider-sdk@0.21.0
+
+## 0.1.5
+
+### Patch Changes
+
+- Updated dependencies [94ee59c]
+  - @libredb/provider-sdk@0.20.0
+
+## 0.1.4
+
+### Patch Changes
+
+- 8c032dd: Items of very many small values are read in a fraction of the memory they took.
+  The items of an answer wait as their text, and the values of about 1 MiB of them are made at a time.
+
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [59c3a99]
+- Updated dependencies [e34d64a]
+  - @libredb/provider-sdk@0.19.0
+
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [1534873]
+  - @libredb/provider-sdk@0.18.0
+
+## 0.1.1
+
+### Patch Changes
+
+- 37f509e: A table description with a key, an index or an attribute that is no object, and a sampled item with an attribute that has no type, are refused as an answer that is not one of the DynamoDB API.
+  A source document is shown without indentation where indenting it would take more than 1,000,000 characters.
+- e428a40: The JSON of a source document is written by the SDK's `indentedJson`, and its text is unchanged.
+- Updated dependencies [e428a40]
+- Updated dependencies [5eb24b3]
+- Updated dependencies [e428a40]
+- Updated dependencies [8dad218]
+- Updated dependencies [e428a40]
+- Updated dependencies [ec8e095]
+  - @libredb/provider-sdk@0.17.0
+
 ## 0.1.0
 
 ### Minor Changes

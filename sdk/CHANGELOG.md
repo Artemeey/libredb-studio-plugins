@@ -1,5 +1,83 @@
 # @libredb/provider-sdk
 
+## 0.21.0
+
+### Minor Changes
+
+- dd6864b: `jsonListReader` in `@libredb/provider-sdk/net` also reads a list that stands deeper in the answer, named by the path of the objects around it, such as `["data", "result"]`.
+  
+  `jsonSize` in `@libredb/provider-sdk/values` takes a bound on the lists and objects of a text by themselves (`containers`), for an answer that may hold millions of numbers in few lists, as vectors do.
+- e2b494f: `createLine` in `@libredb/provider-sdk/net` gives results that are read over several requests a place each, first come first served.
+  A result that keeps its place to its end never waits for a socket that the results behind it hold.
+
+## 0.20.0
+
+### Minor Changes
+
+- 94ee59c: `@libredb/provider-sdk/values` reads the JSON text of an answer that a package has whole.
+  
+  - `jsonSize` counts its values, members and lists before it is parsed, up to the bounds the package gives.
+  - `parseExact` parses it with each number that a double would change kept as its literal (`RawNumber`), in the memory and the time of `JSON.parse` where there is none.
+  - `numbersAsTexts` shows such a value with those numbers as the texts of their digits.
+
+## 0.19.0
+
+### Minor Changes
+
+- 59c3a99: A transport of `@libredb/provider-sdk/net` can state the `authority` of its server, the host and port the server knows itself by.
+  Every request's Host is then written from it, for a server behind a tunnel that answers only to its own name.
+  The socket, its lookup, the TLS identity and the server name of the handshake stay the connection's, and a signer signs the Host that is sent.
+  Without it nothing changes.
+- e34d64a: A package takes less memory for the documents and lists of a large result.
+  
+  - `readerSource` keeps none of the rows it answered. It held them until the next ones came, so many results that waited each held a batch as values.
+  - `RowQueue.read` answers at most as many bytes of rows as it is asked for, one row at least, so a package can hold rows as the server sent them and make their values a part at a time.
+  - `staysText` says whether the documents and lists of a row take 1 MiB or more and have more than 250,000 items together (`ROW_MAX_PARTS`), which are then shown as their text.
+  - `readerSource` says in which columns a row it answered shows such a text, where its reader names their places (`RowReader.textPlaces`), and `staysTextWarning` is what it says.
+  - `textInPieces` writes such a text where the server sends the value in another form, in the memory of the text alone.
+  - `jsonListReader` answers the lists and objects of such a row as the text the server wrote, and says where they stand in their rows (`textPlaces`).
+  - `compactRecord` makes an object of the keys a database has in the memory a parsed one takes. Node.js can take far more for one that is made key by key. The value codec, `keyRowsByPosition`, `uniquelyKeyedRows` and the copy of a drawn plan make theirs with it.
+
+## 0.18.0
+
+### Minor Changes
+
+- 1534873: `openGrpcChannel` takes an optional `keepaliveTimeMs`, the pause between two HTTP/2 pings while a call is open, from 10,000 to 600,000.
+  A package states it where its server ends a call that was silent for long because of the pings.
+  Left out, it stays 10,000, so a package that does not state it behaves as before.
+  
+  A unary call of the gRPC channel takes an optional second signal, `signalUntilSent`, as a request of the text transport does.
+  It stops the call only until it can be sent, and the failure is then the package's `unsent` error; from then on it does nothing.
+  A package states it for a call whose answer it must wait for once it was sent, such as a commit.
+  
+  A request of the byte transport takes `signalUntilSent` too, with the same meaning as on the text transport: it stops the request while it waits for a socket, its lookup, its connect or its TLS handshake, and does nothing once the request can be written.
+  The memory byte transport of `@libredb/provider-sdk/testing` takes it as well, until its answerer is called.
+
+## 0.17.0
+
+### Minor Changes
+
+- e428a40: `indentedJson` in `@libredb/provider-sdk/calls` writes a value as the JSON text of a source part: indented by two where that stays within the bound of a source text, or within a bound that is given, and on one line where it would not.
+  The length is counted before anything is indented, so a small value that is nested deeply takes no memory for an indentation nobody is shown.
+- 5eb24b3: `neverSent` in `@libredb/provider-sdk/net` says whether a request that its signal stopped never left the process, on the text and on the byte transport.
+  A package that has to end what a request began learns from it that there is nothing to end.
+  A request that is cancelled while its lookup is called is not sent.
+- e428a40: `signalUntilSent` of the text transport stops a request until it can be written: through its wait for a socket, its lookup, its connect and its TLS handshake.
+  From then on it stops nothing.
+  A failure it causes is one that `neverSent` is true of.
+- 8dad218: `sigV4Signer` in `@libredb/provider-sdk/net` signs the requests of the text transport with AWS Signature Version 4.
+  
+  - A package gives it the keys, an optional session token (`SigV4Credentials`), the region, the service's name and a clock, and passes it to `createTextTransport` as `signer`.
+  - It signs Host, Content-Type and every `x-amz-*` header with the request's text, and reads no key from an environment variable, a file or a metadata address.
+  - It refuses what it would sign wrongly, before anything is sent: a path with other than unreserved characters or with an empty segment, `.` or `..` in it, a query, and a body of the byte transport.
+    An empty key, session token, region or service is refused when the signer is made.
+
+### Patch Changes
+
+- e428a40: The next request in line takes the place of one that failed once the connection of that one has closed.
+  So a transport that is closed right behind a cancel or a failure opens no connection for a request that waited.
+- ec8e095: An answer that comes in many small parts takes memory for its bytes alone.
+
 ## 0.16.0
 
 ### Minor Changes

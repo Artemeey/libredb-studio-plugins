@@ -1,5 +1,66 @@
 # @libredb/provider-mysql
 
+## 0.5.0
+
+### Minor Changes
+
+- 89ff4ea: Require TLS (`require`) on container-discovered MySQL and Percona connections; MariaDB and MySQL-compatible state no TLS mode and connect without TLS.
+  Under `require`, servers without TLS 1.2 are refused: MySQL 5.6 offers no TLS (`HANDSHAKE_NO_SSL_SUPPORT`), and MySQL community builds before 5.7.28 (measured on 5.7.27) offer only TLS 1.0 and 1.1 (`ERR_SSL_UNSUPPORTED_PROTOCOL`).
+  Measured on 5.7.28 and 5.7.44, MySQL 5.7.28 and later offer TLS 1.2 and sign in under `require`.
+  To connect to a refused server, add it by hand with New connection and SSL / TLS `disable`.
+  A host needs SDK 0.14.0 or later, as it does since 0.4.0.
+
+## 0.4.7
+
+### Patch Changes
+
+- Updated dependencies [dd6864b]
+- Updated dependencies [e2b494f]
+  - @libredb/provider-sdk@0.21.0
+
+## 0.4.6
+
+### Patch Changes
+
+- Updated dependencies [94ee59c]
+  - @libredb/provider-sdk@0.20.0
+
+## 0.4.5
+
+### Patch Changes
+
+- 84738ed: The `JSON` documents of a large result take less memory.
+  They are read a part of the result at a time, as Studio takes the rows, where every row that waited was read already.
+  Where the documents of a row take 1 MiB or more together and have more than 250,000 items, the row shows them as the server's own text, and the result says in which columns: parsed, they could take many times the size of that text.
+  A statement that ended its transaction is told so where a document of its small answer cannot be read too.
+  The rows of an assistant's read wait as the server sent them until its statement ended, and their values are made then.
+  An assistant's read counts such a row by that text too, so one close to the read's limit may be refused.
+- 46d8cb5: An assistant's read that waits for its statement's end no longer keeps the values of the row it measured last, so many reads at once take less memory on Node.js.
+- Updated dependencies [59c3a99]
+- Updated dependencies [e34d64a]
+  - @libredb/provider-sdk@0.19.0
+
+## 0.4.4
+
+### Patch Changes
+
+- Updated dependencies [1534873]
+  - @libredb/provider-sdk@0.18.0
+
+## 0.4.3
+
+### Patch Changes
+
+- 87c900d: An agent's read-only statement is sent only when it begins with a word that reads: `SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `DESC`, `EXPLAIN` or `ANALYZE`, or with a bracket around a query.
+  An agent's session on SingleStore is refused by name, as one on Dolt or Percona Server is.
+- Updated dependencies [e428a40]
+- Updated dependencies [5eb24b3]
+- Updated dependencies [e428a40]
+- Updated dependencies [8dad218]
+- Updated dependencies [e428a40]
+- Updated dependencies [ec8e095]
+  - @libredb/provider-sdk@0.17.0
+
 ## 0.4.2
 
 ### Patch Changes

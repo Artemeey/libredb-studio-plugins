@@ -234,6 +234,16 @@ export const STAMPED_MEMBERS: readonly StampedMember[] = [
       "At its none, an empty list, the seed refusal of an agent credential beside a superseding field is skipped.",
   },
   {
+    member: "engines[].connection.billedCompute.fields",
+    fails: "direction",
+    probe: {
+      file: "tests/unit/db/billed-compute.test.ts",
+      test: "a named billed compute answers true where a listed field holds text",
+    },
+    reason:
+      "At its none, an empty list, a connection that names billed compute by a field is sent the background checks that resume it.",
+  },
+  {
     member: "engines[].connection.credentialWarnings[].access",
     fails: "direction",
     probe: {
@@ -639,6 +649,26 @@ export const STAMPED_MEMBERS: readonly StampedMember[] = [
     },
     reason:
       "At its none, an empty list, a CREATE TABLE export declares a bare type name the engine narrows below the value its driver hands back, accepted silently.",
+  },
+  {
+    member: "engines[].sqlWriting.export.compositeLiterals.map",
+    fails: "direction",
+    probe: {
+      file: "tests/unit/lib/export/declared-composite-literals.test.ts",
+      test: "a binary or text cell in a container column, and the cells of an engine stating no composite form, are written by the generic writer",
+    },
+    reason:
+      "At its none, null, the generic writer writes the cell of a map column as JSON text, which an engine that has one can store as another value with no error.",
+  },
+  {
+    member: "engines[].sqlWriting.export.compositeLiterals.row",
+    fails: "direction",
+    probe: {
+      file: "tests/unit/lib/export/declared-composite-literals.test.ts",
+      test: "a binary or text cell in a container column, and the cells of an engine stating no composite form, are written by the generic writer",
+    },
+    reason:
+      "At its none, null, the generic writer writes the cell of a row column as JSON text, which an engine that has one can store as another value with no error.",
   },
   {
     member: "engines[].sqlWriting.export.standsAlone",
