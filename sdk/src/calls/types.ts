@@ -786,6 +786,11 @@ export interface QueryStat {
   readonly unit?: string;
   /** An optional sentence shown beside the figure: what it measures, or that it is an estimate. */
   readonly hint?: string;
+  /**
+   * The figure is one a person reads at a glance, drawn in the compact readout beside the duration instead of only
+   * in its hover title. Providers mark the figures that matter at that size; the list's order does not decide it.
+   */
+  readonly inline?: true;
 }
 
 /** What console execute answers. */

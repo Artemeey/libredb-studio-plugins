@@ -395,7 +395,7 @@ describe("the summary header", () => {
 });
 
 describe("the statement's statistics", () => {
-  test("reads every counter the summary header carries, each string a number", () => {
+  test("reads the counters the summary header carries, each string a number, leaving its result counts out", () => {
     const result = readResponse(
       respond("", {
         headers: {
@@ -419,8 +419,6 @@ describe("the statement's statistics", () => {
       readBytes: 4096,
       writtenRows: 2,
       writtenBytes: 8,
-      resultRows: 3,
-      resultBytes: 27,
       totalRowsToRead: 1000000,
       memoryUsageBytes: 1111711,
     });
@@ -467,9 +465,80 @@ describe("the statement's statistics", () => {
       readRows: 2,
       readBytes: 12,
       memoryUsageBytes: 1111711,
+      resultRows: 1,
       rowsBeforeLimitAtLeast: 2,
     });
     expect(write.stats).toEqual({ readRows: 2, readBytes: 12, memoryUsageBytes: 1111711 });
+  });
+
+  test("takes rows read, bytes read and result rows from the envelope, not a summary header written while streaming", () => {
+    const result = readResponse(
+      respond(
+        JSON.stringify({
+          meta: [{ name: "x", type: "UInt64" }],
+          data: [[1], [2], [3]],
+          rows: 3,
+          statistics: { elapsed: 0.1467, rows_read: 3_000_000, bytes_read: 52_888_890 },
+        }),
+        {
+          headers: jsonHeaders({
+            "x-clickhouse-summary": JSON.stringify({
+              read_rows: "81920",
+              read_bytes: "1474560",
+              written_rows: "0",
+              written_bytes: "0",
+              total_rows_to_read: "3000000",
+              result_rows: "0",
+              result_bytes: "0",
+              elapsed_ns: "5294407",
+              memory_usage: "5352530",
+            }),
+          }),
+        },
+      ),
+    );
+
+    expect(result.stats).toEqual({
+      readRows: 3_000_000,
+      readBytes: 52_888_890,
+      resultRows: 3,
+      totalRowsToRead: 3_000_000,
+    });
+  });
+
+  test("reports the envelope's result rows for a plain SELECT and drops its unknown zero counters", () => {
+    const result = readResponse(
+      respond(
+        JSON.stringify({
+          meta: [{ name: "name", type: "String" }],
+          data: [["INFORMATION_SCHEMA"], ["default"], ["information_schema"], ["system"]],
+          rows: 4,
+          statistics: { elapsed: 0.00116, rows_read: 4, bytes_read: 81 },
+        }),
+        {
+          headers: jsonHeaders({
+            "x-clickhouse-summary": JSON.stringify({
+              read_rows: "4",
+              read_bytes: "81",
+              written_rows: "0",
+              written_bytes: "0",
+              total_rows_to_read: "0",
+              result_rows: "0",
+              result_bytes: "0",
+              elapsed_ns: "1225560",
+              memory_usage: "1159927",
+            }),
+          }),
+        },
+      ),
+    );
+
+    expect(result.stats).toEqual({
+      readRows: 4,
+      readBytes: 81,
+      resultRows: 4,
+      memoryUsageBytes: 1159927,
+    });
   });
 });
 

@@ -1651,6 +1651,7 @@ const executeAnswer = record<ExecuteAnswerFrame>({
         value: required(textOrNumber),
         unit: optional(text),
         hint: optional(text),
+        inline: optional(exactlyTrue),
       }),
     ),
   ),

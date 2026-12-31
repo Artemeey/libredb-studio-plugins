@@ -204,18 +204,18 @@ interface EnvelopeColumn {
 interface ClickHouseJsonEnvelope {
   meta?: unknown;
   data?: unknown;
-  statistics?: { elapsed?: unknown };
+  /** How many rows the answer returned. */
+  rows?: unknown;
+  /** The counters the server measured for the statement, stated before the rows finish only in a finished envelope. */
+  statistics?: { elapsed?: unknown; rows_read?: unknown; bytes_read?: unknown };
   /**
    * The exception a statement failed with, in the words it has behind a fence, written by a server whose
    * `http_write_exception_in_output_format` is on: the envelope then ends as a complete one does, under status 200 where
    * rows had gone out. Off by default on 26.7.1.1315, and on by default on 24.8.14.39 and 25.3.14.14 (measured).
    */
   exception?: unknown;
-  /**
-   * Added by the server whenever the statement carries a LIMIT. Not surfaced:
-   * nothing reads it.
-   */
-  rows_before_limit_at_least?: number;
+  /** The rows the server counted before a LIMIT cut the result, stated after the rows of a finished envelope. */
+  rows_before_limit_at_least?: unknown;
 }
 
 /** What the summary header told us, with nulls where it told us nothing usable. */
@@ -248,32 +248,84 @@ function toCount(value: unknown): number {
   return Number.isFinite(count) ? count : 0;
 }
 
-/** A counter the header states as a decimal string, or undefined where it states none usable (an empty string is absent). */
-function optionalCount(value: unknown): number | undefined {
+/**
+ * A counter the server states as a decimal string or number, or undefined where it states none usable: an empty string,
+ * text, a negative number and zero all mean the server has no count, since ClickHouse writes `0` where it measured none.
+ */
+function statedCount(value: unknown): number | undefined {
   if (value === undefined || value === null || value === "") return undefined;
   const count = Number(value);
-  return Number.isFinite(count) ? count : undefined;
+  return Number.isFinite(count) && count > 0 ? count : undefined;
 }
 
-/** The summary header's counters, each only where the header stated one. */
+/**
+ * The summary header's counters, each present only where the header stated a non-zero one. `result_rows` and
+ * `result_bytes` are not read: ClickHouse leaves them zero for every SELECT and repeats the written rows of an INSERT
+ * there, while the JSON envelope states the rows the statement returned itself.
+ */
 function parseStats(summary: Record<string, unknown>): ClickHouseStatementStats {
-  const readRows = optionalCount(summary.read_rows);
-  const readBytes = optionalCount(summary.read_bytes);
-  const writtenRows = optionalCount(summary.written_rows);
-  const writtenBytes = optionalCount(summary.written_bytes);
-  const resultRows = optionalCount(summary.result_rows);
-  const resultBytes = optionalCount(summary.result_bytes);
-  const totalRowsToRead = optionalCount(summary.total_rows_to_read);
-  const memoryUsageBytes = optionalCount(summary.memory_usage);
+  const readRows = statedCount(summary.read_rows);
+  const readBytes = statedCount(summary.read_bytes);
+  const writtenRows = statedCount(summary.written_rows);
+  const writtenBytes = statedCount(summary.written_bytes);
+  const totalRowsToRead = statedCount(summary.total_rows_to_read);
+  const memoryUsageBytes = statedCount(summary.memory_usage);
   return {
     ...(readRows === undefined ? {} : { readRows }),
     ...(readBytes === undefined ? {} : { readBytes }),
     ...(writtenRows === undefined ? {} : { writtenRows }),
     ...(writtenBytes === undefined ? {} : { writtenBytes }),
-    ...(resultRows === undefined ? {} : { resultRows }),
-    ...(resultBytes === undefined ? {} : { resultBytes }),
     ...(totalRowsToRead === undefined ? {} : { totalRowsToRead }),
     ...(memoryUsageBytes === undefined ? {} : { memoryUsageBytes }),
+  };
+}
+
+/** The counters the JSON envelope states: what the statement read and returned, and the rows before a LIMIT. */
+function envelopeStats(envelope: ClickHouseJsonEnvelope): ClickHouseStatementStats {
+  const readRows = statedCount(envelope.statistics?.rows_read);
+  const readBytes = statedCount(envelope.statistics?.bytes_read);
+  const resultRows = statedCount(envelope.rows);
+  const rowsBeforeLimitAtLeast = statedCount(envelope.rows_before_limit_at_least);
+  return {
+    ...(readRows === undefined ? {} : { readRows }),
+    ...(readBytes === undefined ? {} : { readBytes }),
+    ...(resultRows === undefined ? {} : { resultRows }),
+    ...(rowsBeforeLimitAtLeast === undefined ? {} : { rowsBeforeLimitAtLeast }),
+  };
+}
+
+/**
+ * The figures of an answer read to its end: read rows, read bytes and result rows come from the envelope, since the
+ * summary header is written when a large answer starts streaming and its counters are a snapshot then. The header's
+ * memory is kept only where its `read_rows` agrees with the envelope or states none, so an early snapshot is not
+ * reported as the statement's memory; the write counts and the expected rows stay from the header.
+ */
+function completeStats(summary: ResponseSummary, envelope: ClickHouseJsonEnvelope | null): ClickHouseStatementStats {
+  if (envelope === null) return summary.stats;
+  const header = summary.stats;
+  const progress = envelopeStats(envelope);
+  const headerFinished =
+    header.readRows === undefined || progress.readRows === undefined || header.readRows === progress.readRows;
+  return {
+    ...(header.writtenRows === undefined ? {} : { writtenRows: header.writtenRows }),
+    ...(header.writtenBytes === undefined ? {} : { writtenBytes: header.writtenBytes }),
+    ...(header.totalRowsToRead === undefined ? {} : { totalRowsToRead: header.totalRowsToRead }),
+    ...(header.memoryUsageBytes !== undefined && headerFinished ? { memoryUsageBytes: header.memoryUsageBytes } : {}),
+    ...progress,
+  };
+}
+
+/**
+ * The figures that stay true while rows are still coming: the header's write counts and expected rows. Its read rows,
+ * read bytes and memory are a snapshot written before the answer ended, and the envelope's own counters and trailer
+ * (result rows, rows before a LIMIT) stand after the rows nobody has read yet.
+ */
+function streamingStats(summary: ResponseSummary): ClickHouseStatementStats {
+  const header = summary.stats;
+  return {
+    ...(header.writtenRows === undefined ? {} : { writtenRows: header.writtenRows }),
+    ...(header.writtenBytes === undefined ? {} : { writtenBytes: header.writtenBytes }),
+    ...(header.totalRowsToRead === undefined ? {} : { totalRowsToRead: header.totalRowsToRead }),
   };
 }
 
@@ -493,7 +545,8 @@ function untabulated(summary: ResponseSummary, rawText: string | null): ClickHou
     fieldNames: null,
     columnTypes: null,
     executionTimeMs: executionTimeMs(summary, null),
-    stats: summary.stats,
+    // A statement's own FORMAT has no envelope to confirm the header's progress counters, so only a write's counts stand.
+    stats: rawText === null ? summary.stats : streamingStats(summary),
     mutationCount: summary.mutationCount,
     rawText,
   };
@@ -627,13 +680,11 @@ export function readResponse(response: ClickHouseResponse): ClickHouseQueryResul
 
   const envelope = parseEnvelope(response.text);
   const columns = describeColumns(envelope);
-  // The envelope's own estimate of the rows a LIMIT cut the result from, where the statement had one.
-  const rowsBeforeLimitAtLeast = optionalCount(envelope.rows_before_limit_at_least);
   return {
     rows: keyedRows(envelope.data, columns),
     ...columns,
     executionTimeMs: executionTimeMs(summary, envelope),
-    stats: rowsBeforeLimitAtLeast === undefined ? summary.stats : { ...summary.stats, rowsBeforeLimitAtLeast },
+    stats: completeStats(summary, envelope),
     mutationCount: summary.mutationCount,
     rawText: null,
   };
@@ -969,12 +1020,11 @@ export async function readInParts(
     rows = rows.concat(batch.rows);
     done = batch.done;
   }
-  const rowsBeforeLimitAtLeast = optionalCount(coming.envelope?.rows_before_limit_at_least);
   return {
     rows,
     ...coming.columns,
     executionTimeMs: executionTimeMs(summary, coming.envelope),
-    stats: rowsBeforeLimitAtLeast === undefined ? summary.stats : { ...summary.stats, rowsBeforeLimitAtLeast },
+    stats: done ? completeStats(summary, coming.envelope) : streamingStats(summary),
     mutationCount: summary.mutationCount,
     rawText: null,
     coming: done ? null : coming,

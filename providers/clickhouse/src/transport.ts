@@ -23,25 +23,33 @@ import type { LookupSource, NetworkFailureKind } from "@libredb/provider-sdk/net
  */
 export type ClickHouseRow = Record<string, unknown>;
 
-/** What the server measured about one statement, from `X-ClickHouse-Summary` and the JSON envelope; absent where not reported. */
+/**
+ * What the server measured about one statement, from `X-ClickHouse-Summary` and the JSON envelope; absent where not
+ * reported or stated as zero. The summary's `result_rows` and `result_bytes` are not read: they are zero for a SELECT
+ * and repeat the written rows of an INSERT, while the envelope's own `rows` states the result rows.
+ */
 export interface ClickHouseStatementStats {
-  /** Rows read from storage, all tables and subqueries included (`read_rows`). */
+  /** Rows read from storage, all tables and subqueries included (`statistics.rows_read` of a JSON answer). */
   readRows?: number;
-  /** Bytes read from storage, uncompressed (`read_bytes`). */
+  /** Bytes read from storage, uncompressed (`statistics.bytes_read` of a JSON answer). */
   readBytes?: number;
   /** Rows written (`written_rows`). */
   writtenRows?: number;
   /** Bytes written, uncompressed (`written_bytes`). */
   writtenBytes?: number;
-  /** Rows in the result (`result_rows`). */
+  /** Rows the statement returned (`rows` of the JSON envelope). */
   resultRows?: number;
-  /** Size of the result in bytes (`result_bytes`). */
-  resultBytes?: number;
-  /** Rows the server expected the statement to read (`total_rows_to_read`). */
+  /** Rows the server expected the statement to read (`total_rows_to_read`), where it stated a non-zero count. */
   totalRowsToRead?: number;
-  /** Memory the statement used, in bytes (`memory_usage`, ClickHouse >= 25.11). */
+  /**
+   * Memory the statement used, in bytes (`memory_usage`, ClickHouse >= 25.11), where the summary header was written
+   * after the statement finished; zero and a snapshot of a still-streaming answer are left out.
+   */
   memoryUsageBytes?: number;
-  /** Rows the server counted before a LIMIT cut the result (`rows_before_limit_at_least` of the JSON envelope). */
+  /**
+   * Rows the server counted before a LIMIT cut the result (`rows_before_limit_at_least` of the JSON envelope), only for
+   * an answer read to its end since the envelope states it after its rows.
+   */
   rowsBeforeLimitAtLeast?: number;
 }
 

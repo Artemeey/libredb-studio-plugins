@@ -1,7 +1,8 @@
 /**
- * The statement's figures as the results panel shows them. The provider owns the labels, order and formatting; the
- * first three (rows read, bytes read, memory usage) are read inline, the rest only on hover. Elapsed time is already
- * the answer's `executionTimeMs`. A counter the server did not report is left out.
+ * The statement's figures as the results panel shows them. The provider owns the labels, order, formatting and the
+ * `inline` mark of the figures read at a glance (rows read, bytes read, memory usage); the rest are only on hover.
+ * Elapsed time is already the answer's `executionTimeMs`. A counter the server did not report, or stated as zero, is
+ * left out.
  */
 import type { QueryStat } from "@libredb/provider-sdk/calls";
 import { formatBytes } from "@libredb/provider-sdk/values";
@@ -12,31 +13,33 @@ function count(value: number): string {
   return value.toLocaleString("en-US");
 }
 
+/** Whether the server stated a count: ClickHouse writes zero where it has no number or no activity, so zero is omitted. */
+function stated(value: number | undefined): value is number {
+  return value !== undefined && value > 0;
+}
+
 /** The figures of one statement, in the order the results panel shows them: empty where the server reported none. */
 export function statementStats(stats: ClickHouseStatementStats): QueryStat[] {
   const items: QueryStat[] = [];
-  if (stats.readRows !== undefined) {
-    items.push({ key: "rowsRead", label: "Rows read", value: stats.readRows, unit: "rows" });
+  if (stated(stats.readRows)) {
+    items.push({ key: "rowsRead", label: "Rows read", value: stats.readRows, unit: "rows", inline: true });
   }
-  if (stats.readBytes !== undefined) {
-    items.push({ key: "bytesRead", label: "Bytes read", value: formatBytes(stats.readBytes) });
+  if (stated(stats.readBytes)) {
+    items.push({ key: "bytesRead", label: "Bytes read", value: formatBytes(stats.readBytes), inline: true });
   }
-  if (stats.memoryUsageBytes !== undefined) {
-    items.push({ key: "memoryUsage", label: "Memory usage", value: formatBytes(stats.memoryUsageBytes) });
+  if (stated(stats.memoryUsageBytes)) {
+    items.push({ key: "memoryUsage", label: "Memory usage", value: formatBytes(stats.memoryUsageBytes), inline: true });
   }
-  if (stats.resultRows !== undefined) {
+  if (stated(stats.resultRows)) {
     items.push({ key: "resultRows", label: "Result rows", value: stats.resultRows, unit: "rows" });
   }
-  if (stats.resultBytes !== undefined) {
-    items.push({ key: "resultBytes", label: "Result bytes", value: formatBytes(stats.resultBytes) });
-  }
-  if (stats.writtenRows !== undefined) {
+  if (stated(stats.writtenRows)) {
     items.push({ key: "writtenRows", label: "Written rows", value: stats.writtenRows, unit: "rows" });
   }
-  if (stats.writtenBytes !== undefined) {
+  if (stated(stats.writtenBytes)) {
     items.push({ key: "writtenBytes", label: "Written bytes", value: formatBytes(stats.writtenBytes) });
   }
-  if (stats.totalRowsToRead !== undefined) {
+  if (stated(stats.totalRowsToRead)) {
     items.push({
       key: "totalRowsToRead",
       label: "Rows to read",
@@ -45,7 +48,7 @@ export function statementStats(stats: ClickHouseStatementStats): QueryStat[] {
       hint: "The rows the server expects the statement to read",
     });
   }
-  if (stats.rowsBeforeLimitAtLeast !== undefined) {
+  if (stated(stats.rowsBeforeLimitAtLeast)) {
     items.push({
       key: "rowsBeforeLimit",
       label: "Rows before limit",
