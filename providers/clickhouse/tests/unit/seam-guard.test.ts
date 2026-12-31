@@ -76,8 +76,6 @@ const ENVELOPE_FIELDS = new Set([
   "read_rows",
   "read_bytes",
   "written_bytes",
-  "result_rows",
-  "result_bytes",
   "total_rows_to_read",
   "memory_usage",
 ]);

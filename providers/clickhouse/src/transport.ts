@@ -33,10 +33,8 @@ export interface ClickHouseStatementStats {
   writtenRows?: number;
   /** Bytes written, uncompressed (`written_bytes`). */
   writtenBytes?: number;
-  /** Rows in the result (`result_rows`). */
+  /** Rows in the result (`rows` of the JSON envelope). */
   resultRows?: number;
-  /** Size of the result in bytes (`result_bytes`). */
-  resultBytes?: number;
   /** Rows the server expected the statement to read (`total_rows_to_read`). */
   totalRowsToRead?: number;
   /** Memory the statement used, in bytes (`memory_usage`, ClickHouse >= 25.11). */

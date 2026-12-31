@@ -786,6 +786,8 @@ export interface QueryStat {
   readonly unit?: string;
   /** An optional sentence shown beside the figure: what it measures, or that it is an estimate. */
   readonly hint?: string;
+  /** Marks a figure drawn in the compact readout instead of only on hover; the list's order does not decide it. */
+  readonly inline?: true;
 }
 
 /** What console execute answers. */

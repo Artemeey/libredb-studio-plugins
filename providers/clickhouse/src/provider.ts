@@ -297,8 +297,8 @@ function answerOf(
     results: [source],
     warnings: [],
     executionTimeMs: reportedMs > 0 ? reportedMs : measuredMs,
-    // The statement's figures (rows and bytes read, memory usage, the result's own and written rows and bytes,
-    // the rows expected and the rows before a LIMIT), each present only where the server reported it.
+    // The statement's figures (rows and bytes read, memory usage for writes, the result's rows, written rows and
+    // bytes, the rows expected and the rows before a LIMIT), each present only where the server reported it.
     ...(stats.length > 0 && { stats }),
     pageApplied: false,
   };

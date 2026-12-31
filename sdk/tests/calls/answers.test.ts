@@ -537,11 +537,11 @@ describe("checkExecuteAnswer", () => {
     });
     const refusalsOf = (...stats: unknown[]): readonly CallRefusal[] => executeRefusals(answerOf({ stats }));
 
-    // Vacuity: a well-formed list passes — number and text values, with and without unit and hint — and so do no stats.
+    // Vacuity: a well-formed list passes — number and text values, with and without unit, hint and inline — and so do no stats.
     expect(
       refusalsOf(
         stat(),
-        stat({ key: "bytesRead", label: "Bytes read", value: "27 B", unit: "B" }),
+        stat({ key: "bytesRead", label: "Bytes read", value: "27 B", unit: "B", inline: true }),
         stat({ key: "rowsBeforeLimit", label: "Rows before limit", value: 1000, hint: "An estimate before LIMIT" }),
         stat({ key: "elapsed", label: "Elapsed", value: 0.03, unit: "s" }),
       ),
@@ -583,7 +583,13 @@ describe("checkExecuteAnswer", () => {
       expect(refusalsOf(withAccessor(stat(), member, reads, "x"))).toEqual([unreadable(`/stats/0/${member}`)]);
     }
 
-    // A key outside the five is named, and a key stated twice is refused at the later key.
+    // Inline is optional exactly true, refused by pointer otherwise.
+    for (const value of [false, 0, "true", null]) {
+      expect(refusalsOf(stat({ inline: value }))).toEqual([unreadable("/stats/0/inline")]);
+    }
+    expect(refusalsOf(withAccessor(stat(), "inline", reads, true))).toEqual([unreadable("/stats/0/inline")]);
+
+    // A key outside the six is named, and a key stated twice is refused at the later key.
     const extra = marker();
     expect(refusalsOf(stat({ [extra]: 1 }))).toEqual([unreadable(`/stats/0/${extra}`, extra)]);
     expect(refusalsOf(stat(), stat())).toEqual([unreadable("/stats/1/key")]);

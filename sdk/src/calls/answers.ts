@@ -554,6 +554,7 @@ function statForm(seen: Set<string>): Form {
     }),
     unit: optional(boundedText(STAT_TEXT_MAX.unit, false)),
     hint: optional(boundedText(STAT_TEXT_MAX.hint, false)),
+    inline: optional(statedForm),
   });
 }
 
